@@ -1,0 +1,397 @@
+﻿
+[  0,019 s] >>> borrar
+borrar
+estadisticas a cero
+> 
+[  0,458 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[  0,752 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[  2,966 s] >>> carga 90 1
+carga 90 1
+deadline perdido: display R=19328 us > D=2000 us
+deadline perdido: botones R=19492 us > D=5000 us
+deadli
+[  3,263 s] >>> servir 1
+ne perdido: dosificador R=19647 us > D=10000 us
+carga: 90 % de cada 10 ms en prioridad 1
+> deadline perdido: interfaz R=39433 us > D=20000 us
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[  5,464 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[  5,758 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[  8,483 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[  8,752 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 10,957 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 11,253 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 13,464 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 13,767 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 16,457 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 16,766 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 18,959 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 19,260 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 21,464 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 21,760 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 24,463 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prio
+[ 24,751 s] >>> servir 1
+ridad 12
+> servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 26,957 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 27,258 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 29,455 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 29,752 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 32,454 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 32,765 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 34,961 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 35,264 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 37,459 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 37,762 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 40,465 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 40,751 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 42,957 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 43,254 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 45,465 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 45,766 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 48,464 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 48,753 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 50,974 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 51,255 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 53,461 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 53,758 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 56,464 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 56,767 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 58,954 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 59,252 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 61,464 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 61,761 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 64,463 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 64,762 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 66,959 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 67,257 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 69,452 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 69,758 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 72,457 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 72,761 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 74,965 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 75,261 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 77,463 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 77,755 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 80,468 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 80,756 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 82,959 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 83,271 s] >>> servir 1
+servir 1
+sirviendo 1 porciones
+pedidas 1 porciones
+> servidas 1 porciones (~5 g)
+
+[ 85,456 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 85,764 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 88,471 s] >>> carga 90 12
+carga 90 12
+carga: 90 % de cada 10 ms en prioridad 12
+> 
+[ 88,757 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 90,954 s] >>> carga 90 1
+carga 90 1
+carga: 90 % de cada 10 ms en prioridad 1
+> 
+[ 91,266 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 93,468 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 93,767 s] >>> servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+[ 96,465 s] >>> carga 0 12
+carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[ 98,979 s] >>> tareas
+tareas
+
+ventana: 99078 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2    40459  12089       63       35    31141      848   31100      0       0   2.8
+botones       3      5      5    19790   3030       24       13    29252     2150   29233      0       0   0.8
+dosificador   4     10     10     9817    464       92       27    29466     3430   29322  20088    9359   0.6
+interfaz      5     20     20     4954    301     2046      370    39552     5203   29421     12   29913   2.0
+nivel         6     60     60     1651      0      120       27    41146     2009   41114    242     272   0.0
+supervisor    7    100    100      991      0       34       14    39725     5184   39706      0       0   0.0
+oled          8     50    100     1981      0      536      118    89521     6176   39762   9397    9546   0.3
+reloj         9    200    200      496      0       72       35    39981     6238   39940      5      27   0.0
+ajustes      10    100   1000      991      0      108       24    49551     6127   49497      5      69   0.0
+consola      11      0      0        0      0        0        0        0        0       0      3       3   0.0
+carga        12     10      0     9908      0     9095     5473    12715     6217    2840      0       0  55.0
+registro     14      0      0        0      0        0        0        0        0       0      0       0   0.3
+CPU libre (idle): 36.7 %
+ISR pasos (TIM2): 19200 veces, peor 320 ciclos = 4.00 us
+ISR HC-SR04 (TIM3): 4954 veces, peor 8968 ciclos = 112.10 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> 

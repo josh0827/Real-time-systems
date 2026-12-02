@@ -1,0 +1,104 @@
+/*
+ * Comedero en tiempo real: NUCLEO-L476RG + Multi Function Shield.
+ *
+ * Mismo cableado que comedero-firmware (src/bsp/bsp_pins.h). Lo unico nuevo
+ * son 8 pines de instrumentacion para el analizador, todos en la columna par
+ * del morfo CN10 (pines 16 a 34, con GND en el 20):
+ *
+ *   CN10-16 PB12 instr_paro      el hilo del paro corre
+ *   CN10-18 PB11 instr_pasos     la interrupcion de cada paso del motor
+ *   CN10-20 GND                  tierra del analizador
+ *   CN10-22 PB2  instr_disp      el hilo del display de 7 segmentos
+ *   CN10-24 PB1  instr_botones   el hilo de los botones
+ *   CN10-26 PB15 instr_dosif     el hilo del dosificador
+ *   CN10-28 PB14 instr_ui        el hilo de la interfaz
+ *   CN10-30 PB13 instr_cerrojo   alguien tiene el cerrojo de la APP
+ *   CN10-34 PC4  instr_carga     la carga sintetica esta gastando CPU
+ *
+ * Las senales del propio comedero tambien se miden sin cables nuevos:
+ * S1 (PA1, CN7-30), EN del A4988 (PC8, CN10-2), STEP (PB10, CN10-25) y el
+ * latch del display (PB5, CN10-29).
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	salidas {
+		compatible = "gpio-leds";
+		led_d1: led_d1 { gpios = <&gpioa 5 GPIO_ACTIVE_LOW>; };   /* D13: latido de la interfaz */
+		led_d2: led_d2 { gpios = <&gpioa 6 GPIO_ACTIVE_LOW>; };   /* D12: deadline perdido */
+		led_d3: led_d3 { gpios = <&gpioa 7 GPIO_ACTIVE_LOW>; };   /* D11: dosificando */
+		led_d4: led_d4 { gpios = <&gpiob 6 GPIO_ACTIVE_LOW>; };   /* D10: tolva baja */
+		zumbador: zumbador { gpios = <&gpiob 3 GPIO_ACTIVE_LOW>; };
+		disp_latch: disp_latch { gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>; };
+		disp_clk: disp_clk { gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>; };
+		disp_data: disp_data { gpios = <&gpioa 9 GPIO_ACTIVE_HIGH>; };
+		motor_dir: motor_dir { gpios = <&gpioc 0 GPIO_ACTIVE_HIGH>; };
+		/* Activo en bajo: "activo" = bobinas con corriente. */
+		motor_en: motor_en { gpios = <&gpioc 8 GPIO_ACTIVE_LOW>; };
+	};
+
+	entradas {
+		compatible = "gpio-keys";
+		boton_s1: boton_s1 { gpios = <&gpioa 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; };
+		boton_s2: boton_s2 { gpios = <&gpioa 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; };
+		boton_s3: boton_s3 { gpios = <&gpiob 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; };
+	};
+
+	instr {
+		compatible = "gpio-leds";
+		instr_paro: instr_paro { gpios = <&gpiob 12 GPIO_ACTIVE_HIGH>; };
+		instr_pasos: instr_pasos { gpios = <&gpiob 11 GPIO_ACTIVE_HIGH>; };
+		instr_disp: instr_disp { gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>; };
+		instr_botones: instr_botones { gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>; };
+		instr_dosif: instr_dosif { gpios = <&gpiob 15 GPIO_ACTIVE_HIGH>; };
+		instr_ui: instr_ui { gpios = <&gpiob 14 GPIO_ACTIVE_HIGH>; };
+		instr_cerrojo: instr_cerrojo { gpios = <&gpiob 13 GPIO_ACTIVE_HIGH>; };
+		instr_carga: instr_carga { gpios = <&gpioc 4 GPIO_ACTIVE_HIGH>; };
+	};
+
+	/* STEP: TIM2_CH3 en PB10 (AF1). */
+	motor_tim: motor-tim {
+		compatible = "comedero,timer-pins";
+		pinctrl-0 = <&tim2_ch3_pb10>;
+		pinctrl-names = "default";
+	};
+
+	/* TRIG: TIM3_CH2 en PC7; ECHO: TIM3_CH1 en PB4 (AF2), por el divisor. */
+	ultra_tim: ultra-tim {
+		compatible = "comedero,timer-pins";
+		pinctrl-0 = <&tim3_ch2_pc7 &tim3_ch1_pb4>;
+		pinctrl-names = "default";
+	};
+};
+
+/* Sin sensor, ECHO queda en 0. */
+&tim3_ch1_pb4 {
+	bias-pull-down;
+};
+
+/* Reloj del kernel: el SysTick a 80 MHz (el LPTIM del chosen solo se usa con
+ * CONFIG_PM, que aqui esta apagado). Tick de 100 us en prj.conf. */
+
+/* Perifericos que la placa enciende por defecto y que pisan pines del comedero. */
+&usart1 { status = "disabled"; };  /* PA9 = dato del 74HC595 */
+&i2c3   { status = "disabled"; };  /* PC0 = DIR del A4988 */
+&adc1   { status = "disabled"; };  /* PC0 */
+&spi1   { status = "disabled"; };  /* PA5-PA7 y PB6 = LED del shield */
+&spi2   { status = "disabled"; };  /* PB12-PB15 = instrumentacion */
+&spi3   { status = "disabled"; };
+&pwm2   { status = "disabled"; };  /* TIM2 lo maneja el driver del motor */
+&pwm3   { status = "disabled"; };  /* TIM3 lo maneja el driver del HC-SR04 */
+
+/* La OLED: i2c1 en PB8/PB9 a 400 kHz, ya encendido por la placa. */
+
+/* RTC con el cristal de 32,768 kHz, como en el firmware original. */
+&rtc {
+	clocks = <&rcc STM32_CLOCK(APB1, 28)>,
+		 <&rcc STM32_SRC_LSE RTC_SEL(1)>;
+	status = "okay";
+};
+
+&iwdg {
+	status = "okay";
+};

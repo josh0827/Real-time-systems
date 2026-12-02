@@ -1,0 +1,18 @@
+menu "Comedero en tiempo real"
+
+config COMEDERO_WATCHDOG
+	bool "Watchdog independiente (IWDG) con supervisor de hilos"
+	default y
+	help
+	  El supervisor alimenta el IWDG solo si todos los hilos vigilados
+	  terminaron un trabajo en los ultimos 500 ms. Si uno se cuelga, la
+	  placa se reinicia sola en menos de 1,5 s con el motor sin corriente.
+
+config COMEDERO_WDT_TIMEOUT_MS
+	int "Tiempo del IWDG en ms"
+	default 1000
+	depends on COMEDERO_WATCHDOG
+
+endmenu
+
+source "Kconfig.zephyr"
