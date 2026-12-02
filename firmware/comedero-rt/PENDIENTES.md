@@ -67,6 +67,7 @@
 - [ ] ¿Confirmar con Samuel que basta con los labs 1 a 7 (el L476 no tiene AMP)?
 - [ ] ¿Resistencia de 10 kΩ de EN a 3,3 V (ADR-C4)? Es opcional y es el único
       cambio de hardware.
-- [ ] ¿Llevarlo al repo del equipo (`josh0827/Real-time-systems`) en una rama,
-      para que Joshua fusione el PR?
+- [x] Llevado al repo del equipo (2026-12-02): rama `proyecto-final-comedero-rt`
+      de `josh0827/Real-time-systems`, en `firmware/comedero-rt/` (capturas en
+      `.vcd.gz`). Falta que Joshua abra y fusione el PR.
 - [ ] Ismael: que lo revise y se reparta las capturas.
