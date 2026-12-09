@@ -38,9 +38,24 @@ Repetido el 2026-12-02 con el analizador (protocolo §4,
 
 Con sem salió peor que el 25-nov (29 ms frente a 19 ms): sin herencia el
 bloqueo no tiene cota y depende de la fase de la carga. Con mutex, el firmware
-midió 6 605 µs, **por encima** de los 6 533 predichos: la ISR del HC-SR04 había
-crecido de 39 a 112 µs. Con los C del día en `analysis/taskset.csv` el RTA da
-6 606 µs: vuelve a acotar, pero con 1 µs de margen.
+midió hasta 6 605 µs, **por encima** de los 6 533 predichos. Con los peores
+casos observados ese día en `analysis/taskset.csv` el RTA da 6 606 µs: acota,
+pero sin margen.
+
+**Corrección (2026-12-09).** Aquí se atribuía la diferencia a que la ISR del
+HC-SR04 "había crecido de 39 a 112 µs". No es así:
+
+- La ISR no se hizo más lenta: `drv_ultrasonic.c` es el mismo en las dos
+  medidas. Subió el **peor caso observado**. El DWT mide de la entrada a la
+  salida, e incluye las interrupciones de prioridad 0 (SysTick, TIM2, I2C1,
+  USART2, EXTI) que cortan a TIM3, que va en prioridad 1. Sin cortes dura unos
+  16 µs; el peor fue de unos 39 µs en ventanas de 20 a 50 s y de 104 a 112 µs
+  en ventanas de 99 a 301 s.
+- Tampoco explica que el RTA se quedara corto: las 10 ventanas con mutex de
+  `capturas/c4_consola.log` dieron entre 6 548 y 6 605 µs, todas por encima de
+  6 533, y en 8 de ellas la ISR no pasó de 18 µs. Lo más probable es que falte
+  modelar el coste del tick del kernel al despertar varios hilos (sin medir por
+  separado). Que 6 606 y 6 605 casi coincidan es en parte casualidad.
 
 Un detalle del experimento: la primera versión retenía el cerrojo con
 `k_busy_wait`, que mide tiempo de pared. Así la sección no se alarga cuando la

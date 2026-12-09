@@ -36,7 +36,7 @@ prioridad.
 | Tarea | Prio | T | D | C máx medido | R máx medido | Cerrojo | Requisito | Dónde |
 |---|---:|---:|---:|---:|---:|---|---|---|
 | ISR pasos (TIM2) | IRQ 0 | 625 µs | 625 µs | 4,0 µs | ____ | no | REQ-COM-03 | `drv_stepper.c` |
-| ISR HC-SR04 (TIM3) | IRQ 1 | 60 ms | - | 112 µs (2026-12-02; 38,5 el 25-nov) | ____ | no | REQ-COM-08 | `drv_ultrasonic.c` |
+| ISR HC-SR04 (TIM3) | IRQ 1 | 60 ms | - | 112 µs (peor observado, con las ISR que la cortan, 2026-12-02; 38,5 el 25-nov; sin cortes, unos 16) | ____ | no | REQ-COM-08 | `drv_ultrasonic.c` |
 | paro | 1 | ≥ 30 ms (esporádica) | 5 ms | 8 µs | 45 µs (por consola) | no | REQ-COM-01, 02 | `rt_tasks.c` |
 | display | 2 | 2 ms | 2 ms | 46 µs | 165 µs | no (spinlock) | REQ-COM-05 | `drv_display7.c` |
 | botones | 3 | 5 ms | 5 ms | 23 µs | 230 µs | no (spinlock) | REQ-COM-06 | `drv_buttons.c` |

@@ -229,10 +229,16 @@ latencia de liberación (~250 µs), por eso queda algo por debajo del firmware.
 - **RTA**: con los C de hoy en `analysis/taskset.csv` (interfaz 2711 µs, ISR
   del HC-SR04 112 µs), `rta.py --retener 6 --carga 70 7` predice para el
   dosificador con mutex **R = 6 606 µs**; el firmware midió 6 605 µs. Con los C
-  del 25-nov predecía 6 533 µs y quedaba **por debajo** de lo medido: la ISR
-  del HC-SR04 había crecido de 39 a 112 µs. La cota es justa (1 µs): no queda
-  margen para costes que la RTA no modela, como el despertar de varios hilos
-  en el mismo tick (§1).
+  del 25-nov predecía 6 533 µs y quedaba **por debajo** de lo medido. Acota,
+  pero sin margen.
+- **Corrección (2026-12-09)**: la ISR del HC-SR04 no creció de 39 a 112 µs;
+  subió su **peor caso observado** al medir ventanas más largas (4,5 s: 16 a
+  70 µs; 20 a 50 s: unos 39; 99 a 301 s: 104 a 112). El DWT incluye las
+  interrupciones de prioridad 0 que la cortan; sin cortes dura unos 16 µs. Y no
+  explica el fallo de la RTA: las 10 ventanas con mutex dieron de 6 548 a
+  6 605 µs, 8 de ellas con la ISR en 18 µs o menos. Lo más probable es que
+  falte el coste de despertar varios hilos en el mismo tick (§1), sin medir por
+  separado.
 - Con la carga al 70 % el hilo de registro (prio 14) no alcanza: 13 líneas de
   log perdidas, sin efecto sobre las medidas.
 

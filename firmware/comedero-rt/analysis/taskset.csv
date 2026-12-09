@@ -11,6 +11,9 @@
 # 2026-12-02: interfaz (C 2711, sec 2822, R 3126) e isr_hcsr04 (112) suben a los
 #   peores medidos ese dia en ventanas de hasta 301 s. Con ellos la RTA del caso
 #   --retener 6 --carga 70 7 con mutex da 6606 us y el firmware midio 6605.
+# 2026-12-09: los 112 us de isr_hcsr04 son el peor caso observado CON las ISR de
+#   prioridad 0 que la cortan; sin cortes dura unos 16 us. La ISR no se hizo mas
+#   lenta, se midio mas tiempo. El casi empate 6606/6605 no valida el modelo (ADR-C3).
 # ajustes: C y R con escritura en flash (borrado de pagina ~21 ms con espera activa
 #   a BSY, fuera del cerrojo), medidos el 2026-12-02 cambiando un horario en el menu.
 # ____ = sin medir (no se rellena a ojo).
