@@ -1,5 +1,5 @@
 #!/bin/sh
-# Las 28 pruebas de la capa APP de comedero-firmware, sin cambios, contra la APP
+# Las pruebas de la capa APP de comedero-firmware, sin cambios, contra la APP
 # de este proyecto y su driver de botones (el de la cola con spinlock).
 # Desde Windows (Git Bash):
 #   MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -- sh /mnt/c/Users/gatom/OneDrive/Desktop/comedero-rt/tests/run_tests.sh

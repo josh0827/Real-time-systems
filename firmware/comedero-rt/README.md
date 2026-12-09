@@ -7,8 +7,8 @@ las mismas conexiones. Samuel permitió reutilizarlo si se aplica lo de los
 laboratorios; aquí solo cambia el firmware.
 
 - La **capa APP** (dosificador, horarios, nivel, menú) es la de
-  `comedero-firmware` v1.1.0 (resincronizada el 2026-12-02), copiada sin cambiar una línea:
-  `sh tools/verificar_app.sh` lo comprueba con `diff`, y sus 28 pruebas pasan
+  `comedero-firmware` v1.2.0 (resincronizada el 2026-12-03), copiada sin cambiar una línea:
+  `sh tools/verificar_app.sh` lo comprueba con `diff`, y sus 32 pruebas pasan
   (`tests/run_tests.sh`).
 - El **BSP y los drivers** pasan de la HAL a Zephyr (devicetree, pinctrl, GPIO,
   I2C, RTC, flash). Los temporizadores del motor y del ultrasonido siguen
@@ -112,7 +112,7 @@ src/app/     capa APP de comedero-firmware, sin cambios
 src/drv/     drivers sobre Zephyr (mismas cabeceras, algunas ampliadas)
 src/bsp/     BSP sobre Zephyr
 src/rt/      hilos, cerrojo, paro, watchdog, estadísticas, consola
-tests/       las 28 pruebas originales de la APP (en el PC)
+tests/       las 32 pruebas originales de la APP (en el PC)
 tools/       grabar.ps1, verificar_app.sh
 requisitos/  requisitos EARS y tabla de tareas
 medicion/    canales del analizador, medidas y capturas pendientes

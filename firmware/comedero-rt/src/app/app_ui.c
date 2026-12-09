@@ -515,6 +515,10 @@ static void UI_DrawHome(void)
         status = "AJUSTA LA HORA: OK";
         alert  = true;
     }
+    else if (APP_Feeder_IsJogging())
+    {
+        status = "Motor por consola";
+    }
     else if (APP_Feeder_IsBusy())
     {
         (void)snprintf(buf, sizeof buf, "Sirviendo, faltan %u", APP_Feeder_Pending());

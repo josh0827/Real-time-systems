@@ -10,6 +10,10 @@
  * FSM: IDLE -> CALL (aviso sonoro) -> WAKE (EN bajo) -> MOVE -> WAIT_MOVE ->
  * PAUSE -> MOVE ... -> DONE (EN alto) -> IDLE. Detalle en app_feeder.c.
  *
+ * Ademas mueve el rotor a mano para la consola ('mover'): IDLE -> JOG_WAKE ->
+ * JOG_MOVE -> IDLE. El motor tiene un solo dueno, esta FSM, asi que un
+ * movimiento manual y una tanda nunca se pisan.
+ *
  * @defgroup APP_FEEDER Dosificador
  * @ingroup  APP
  * @{
@@ -40,14 +44,28 @@ void     APP_Feeder_Update(uint32_t now);
 bool     APP_Feeder_Request(uint8_t portions);
 
 /**
- * @brief  Cancela la tanda: termina el bolsillo en curso y vacia la cola.
+ * @brief  Cancela la tanda (termina el bolsillo en curso y vacia la cola) y
+ *         para en seco un movimiento manual.
  * @note   El bolsillo que se esta moviendo se completa para no desalinear el rotor.
  */
 void     APP_Feeder_Cancel(void);
 
 /**
+ * @brief  Mueve el rotor a mano, fuera de la cola de porciones (orden 'mover').
+ * @param[in] steps  Micropasos: positivo = adelante (el sentido de servir),
+ *                   negativo = atras. 3200 = una vuelta.
+ * @retval true   Aceptado: la FSM enciende el driver, mueve y lo apaga.
+ * @retval false  0 pasos, mas de CFG_JOG_MAX_STEPS o el dosificador ocupado.
+ * @note   No cuenta porciones ni cambia el bolsillo de referencia.
+ */
+bool     APP_Feeder_Jog(int32_t steps);
+
+/** @brief Hay un movimiento manual pedido o en marcha. @return true durante 'mover' */
+bool     APP_Feeder_IsJogging(void);
+
+/**
  * @brief  Indica si el dosificador esta trabajando o tiene pedidos.
- * @return true fuera de IDLE o con porciones pendientes.
+ * @return true fuera de IDLE, con porciones pendientes o con un movimiento manual.
  */
 bool     APP_Feeder_IsBusy(void);
 

@@ -17,8 +17,8 @@
 #define APP_VERSION_H
 
 #define FW_VERSION_MAJOR    1u          /**< cambios incompatibles */
-#define FW_VERSION_MINOR    1u          /**< funciones nuevas compatibles */
+#define FW_VERSION_MINOR    2u          /**< funciones nuevas compatibles */
 #define FW_VERSION_PATCH    0u          /**< correcciones */
-#define FW_VERSION_STRING   "1.1.0"     /**< la misma version como texto */
+#define FW_VERSION_STRING   "1.2.0"     /**< la misma version como texto */
 
 #endif /* APP_VERSION_H */

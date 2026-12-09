@@ -45,6 +45,10 @@ extern uint32_t g_buzzer_plays;
 /* OLED: texto de la ultima pantalla dibujada, separado por '|' */
 extern char     g_screen[1024];
 
+/* Registro: todo lo escrito desde el ultimo fake_reset o fake_log_clear (se recorta al llenarse) */
+extern char     g_log[4096];
+void fake_log_clear(void);
+
 /* Reinicia todos los dobles (la flash solo si wipe_store). */
 void fake_reset(uint32_t start_tick, bool wipe_store);
 /* Avanza el modelo un milisegundo (motor, etc.). */

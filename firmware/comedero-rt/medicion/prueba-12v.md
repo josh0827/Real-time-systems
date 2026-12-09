@@ -49,7 +49,7 @@ Con los 12 V puestos y sin servir nada, girar el eje con la mano.
 - **Esperado**: el rotor gira en el sentido que deja caer la comida, el mismo
   que con el firmware de Estructuras.
 - Si gira al revés: `CFG_ROTOR_FORWARD_SIGN` en `src/app/app_config.h` (hoy
-  `(-1)`, igual que en Estructuras v1.1.0).
+  `(+1)`, igual que en Estructuras desde la v1.1.1).
 
 ### P3. Pasos exactos: una vuelta = 6 porciones
 

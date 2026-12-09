@@ -46,6 +46,9 @@ static DRV_Store_Result_t s_store_result;
 
 uint32_t g_buzzer_plays;
 char     g_screen[1024];
+char     g_log[4096];
+
+void fake_log_clear(void) { g_log[0] = '\0'; }
 
 void fake_reset(uint32_t start_tick, bool wipe_store)
 {
@@ -59,6 +62,7 @@ void fake_reset(uint32_t start_tick, bool wipe_store)
     if (wipe_store) { fake_store_wipe(); }
     g_buzzer_plays = 0;
     g_screen[0] = '\0';
+    fake_log_clear();
 }
 
 void fake_tick_1ms(void)
@@ -192,9 +196,14 @@ void    DRV_Disp7_Update(uint32_t now) { (void)now; }
 void DRV_Log_Init(uint32_t baud) { (void)baud; }
 void DRV_Log_Printf(const char *fmt, ...)
 {
+    size_t  len = strlen(g_log);
+    va_list a;
+
+    va_start(a, fmt);
+    (void)vsnprintf(g_log + len, sizeof g_log - len, fmt, a);   /* las pruebas buscan en g_log */
+    va_end(a);
     if (getenv("VERBOSE") != NULL)
     {
-        va_list a;
         va_start(a, fmt);
         printf("      [log %u] ", g_tick);
         vprintf(fmt, a);
@@ -203,6 +212,7 @@ void DRV_Log_Printf(const char *fmt, ...)
 }
 void     DRV_Log_Update(void) {}
 uint32_t DRV_Log_Dropped(void) { return 0; }
+bool     DRV_Log_ReadLine(char *line, uint16_t size) { (void)line; (void)size; return false; }
 
 /* ---------------- OLED: solo apunta el texto ---------------- */
 void DRV_OLED_Init(void) {}

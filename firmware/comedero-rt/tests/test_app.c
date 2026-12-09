@@ -8,6 +8,7 @@
  */
 #include "fakes.h"
 #include "app_config.h"
+#include "app_cli.h"
 #include "app_clock.h"
 #include "app_feeder.h"
 #include "app_level.h"
@@ -526,6 +527,105 @@ static void t28_meals_overflow_queue(void)
     CHECK(APP_Feeder_Pending() + APP_Feeder_Served() == CFG_PENDING_MAX);
 }
 
+/* ---------------- Consola ---------------- */
+
+static void t29_cli_serve_and_move(void)
+{
+    boot(0, true);
+    APP_Cli_Execute("servir 2");
+    run_ms(3000);
+    CHECK(APP_Feeder_Served() == 2);
+    CHECK(strstr(g_log, "servir: 2 porciones pedidas") != NULL);
+
+    APP_Cli_Execute("mover 1600");                                         /* media vuelta adelante */
+    run_ms(2000);
+    CHECK(g_step_move_count == 3);
+    CHECK(g_step_moves[2] == CFG_ROTOR_FORWARD_SIGN * 1600);                /* adelante = sentido de servir */
+    CHECK(!g_step_enabled);
+
+    APP_Cli_Execute("  mover   -533  ");                                   /* un bolsillo atras, con espacios */
+    run_ms(1500);
+    CHECK(g_step_moves[3] == -CFG_ROTOR_FORWARD_SIGN * 533);
+    CHECK(APP_Feeder_Served() == 2);                                       /* mover no cuenta porciones */
+    CHECK(!APP_Feeder_IsBusy() && !g_step_enabled);
+    CHECK(strstr(g_log, "mover: listo") != NULL);
+}
+
+static void t30_cli_rejects_bad_orders(void)
+{
+    static const char *const bad[] =
+    {
+        "mover", "mover 0", "mover 32001", "mover -32001", "mover 12abc", "mover abc",
+        "servir", "servir 0", "servir 41", "servir -3", "bailar", "moverr 10", "estadisticasssss"
+    };
+    size_t i;
+
+    boot(0, true);
+    for (i = 0; i < sizeof bad / sizeof bad[0]; i++)
+    {
+        APP_Cli_Execute(bad[i]);
+        run_ms(50);
+    }
+    run_ms(2000);
+    CHECK(g_step_move_count == 0);                                         /* nada mal escrito mueve el motor */
+    CHECK(!APP_Feeder_IsBusy() && !g_step_enabled);
+    CHECK(strstr(g_log, "uso: mover") != NULL);
+    CHECK(strstr(g_log, "uso: servir") != NULL);
+    CHECK(strstr(g_log, "no conozco 'bailar'") != NULL);
+    CHECK(strstr(g_log, "demasiado larga") != NULL);
+
+    fake_log_clear();
+    APP_Cli_Execute("");
+    APP_Cli_Execute("   ");
+    CHECK(g_log[0] == '\0');                                               /* lineas vacias: ni respuesta */
+    APP_Cli_Execute("ayuda");
+    CHECK(strstr(g_log, "mover <pasos>") != NULL);
+    APP_Cli_Execute("estado");
+    CHECK(strstr(g_log, "dosificador: quieto") != NULL);
+}
+
+static void t31_cli_move_vs_feeding_and_stop(void)
+{
+    boot(0, true);
+    CHECK(APP_Feeder_Request(3));
+    run_ms(900);                                                           /* sirviendo */
+    APP_Cli_Execute("mover 100");
+    CHECK(strstr(g_log, "ocupado") != NULL);                               /* no se mete en la tanda */
+    run_ms(3000);
+    CHECK(APP_Feeder_Served() == 3);
+    CHECK(g_step_move_count == 3);
+
+    APP_Cli_Execute("mover 32000");                                        /* 10 vueltas */
+    run_ms(500);
+    CHECK(APP_Feeder_IsJogging() && g_step_enabled);
+    APP_Cli_Execute("parar");
+    run_ms(20);
+    CHECK(!APP_Feeder_IsBusy() && !g_step_enabled && !DRV_Stepper_IsBusy());   /* parado en seco y sin corriente */
+    CHECK(strstr(g_log, "mover: parado") != NULL);
+
+    g_step_stuck = true;                                                   /* el motor no termina nunca */
+    APP_Cli_Execute("mover 400");
+    run_ms(400u * 1000u / CFG_STEP_START_SPS + CFG_MOVE_TIMEOUT_MS + 100u);
+    CHECK(APP_Feeder_Faults() == 1);
+    CHECK(!APP_Feeder_IsBusy() && !g_step_enabled);
+}
+
+static void t32_cli_screen_and_serve_after_move(void)
+{
+    boot(0, true);
+    fake_rtc_set(true, true, 10, 0, 0);                                    /* sin comidas activas a esta hora */
+    run_ms(500);
+    APP_Cli_Execute("mover 3200");
+    run_ms(300);
+    CHECK(strstr(g_screen, "Motor por consola") != NULL);                  /* y cabe en la pantalla */
+    APP_Cli_Execute("servir 1");                                           /* espera a que acabe de mover */
+    run_ms(5000);
+    CHECK(g_step_move_count == 2);
+    CHECK(g_step_moves[1] == CFG_ROTOR_FORWARD_SIGN * 533);
+    CHECK(APP_Feeder_Served() == 1);
+    CHECK(!APP_Feeder_IsBusy() && !g_step_enabled);
+}
+
 /* ---------------- Runner ---------------- */
 
 typedef struct { const char *id; const char *name; void (*fn)(void); } Test_t;
@@ -560,6 +660,10 @@ static const Test_t tests[] =
     { "T26", "sonido apagado desde el menu",                    t26_sound_toggle },
     { "T27", "ningun texto se sale de la pantalla",             t27_every_screen_fits },
     { "T28", "comidas que no caben en la cola: se recortan",    t28_meals_overflow_queue },
+    { "T29", "consola: servir y mover adelante y atras",        t29_cli_serve_and_move },
+    { "T30", "consola: ordenes mal escritas no mueven nada",    t30_cli_rejects_bad_orders },
+    { "T31", "consola: mover vs tanda, parar y tiempo limite",  t31_cli_move_vs_feeding_and_stop },
+    { "T32", "consola: pantalla y servir tras mover",           t32_cli_screen_and_serve_after_move },
 };
 
 int main(void)

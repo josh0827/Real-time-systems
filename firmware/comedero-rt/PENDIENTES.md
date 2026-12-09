@@ -51,6 +51,20 @@
       probado (`servir 1`, 0 fallos). Copia de la APP anterior en el scratchpad
       de esa sesión (no persiste; el cambio es reversible con
       `CFG_ROTOR_FORWARD_SIGN (+1)`).
+- [x] **Sentido de giro, otra vez** (2026-12-03): con la tolva llena la comida
+      trababa el rotor y en el sentido contrario no. `comedero-firmware` pasa a
+      v1.1.1 con `CFG_ROTOR_FORWARD_SIGN (+1)`; aquí se copiaron `app_config.h`
+      y `app_version.h` (`tools/verificar_app.sh`: idéntica). Solo cambia el
+      sentido, así que las medidas siguen valiendo.
+- [x] **APP v1.2.0** (2026-12-03): Estructuras ganó una consola por UART
+      (`app_cli`) y un movimiento manual en el dosificador (`APP_Feeder_Jog`,
+      estados JOG_WAKE y JOG_MOVE). Copiada entera con sus pruebas: 32/32 y
+      `west build` sin avisos (49 856 → 50 296 B). Aquí `app_cli.c` se compila
+      pero nadie lo llama: la consola de este proyecto sigue siendo
+      `rt_console.c`. Los estados nuevos solo se alcanzan con `APP_Feeder_Jog`,
+      así que la temporización del dosificador no cambia.
+- [ ] Opcional: orden `mover <pasos>` en `rt_console.c` llamando a
+      `APP_Feeder_Jog` con el cerrojo de la APP, como `servir`.
 - [ ] Vigilar la ISR de pasos: 4,52 µs en la primera prueba con la APP v1.1.0
       (6 s, 533 pasos), contra 4,00 µs en todas las medidas anteriores.
 - [ ] Con los **12 V** en el laboratorio: que el motor gire suave en crucero y

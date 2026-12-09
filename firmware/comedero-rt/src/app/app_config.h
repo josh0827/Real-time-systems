@@ -24,7 +24,7 @@
 #define CFG_MICROSTEPS            16u       /**< micropasos por paso: MS1-MS3 a 3,3 V */
 #define CFG_STEPS_PER_REV         (CFG_MOTOR_FULL_STEPS * CFG_MICROSTEPS)   /**< 3200 micropasos por vuelta */
 #define CFG_ROTOR_POCKETS         6u        /**< bolsillos del rotor: 60 grados, 533,3 micropasos cada uno */
-#define CFG_ROTOR_FORWARD_SIGN    (-1)      /**< signo del giro "adelante": -1 si el rotor gira al reves */
+#define CFG_ROTOR_FORWARD_SIGN    (1)       /**< signo del giro "adelante": +1 desde la 1.1.1, en este sentido no se traba la comida con la tolva llena */
 #define CFG_GRAMS_PER_PORTION     5u        /**< gramos por porcion (1 porcion = 1 bolsillo); calibrar con bascula */
 /** @} */
 
@@ -42,6 +42,7 @@
 #define CFG_POCKET_PAUSE_MS       300u      /**< pausa entre bolsillos para que caiga la comida */
 #define CFG_FEED_CALL_MS          700u      /**< duracion del aviso sonoro antes de servir */
 #define CFG_MOVE_TIMEOUT_MS       5000u     /**< un bolsillo tarda ~0,5 s; mas que esto es un fallo */
+#define CFG_JOG_MAX_STEPS         (10u * CFG_STEPS_PER_REV)   /**< 'mover' de la consola: hasta 10 vueltas por orden */
 /** @} */
 
 /** @name Porciones y horarios */
@@ -96,6 +97,7 @@
 _Static_assert((CFG_ROTOR_FORWARD_SIGN == 1) || (CFG_ROTOR_FORWARD_SIGN == -1), "CFG_ROTOR_FORWARD_SIGN debe ser 1 o -1");
 _Static_assert(CFG_STEPS_PER_REV >= CFG_ROTOR_POCKETS, "cada bolsillo necesita al menos un micropaso");
 _Static_assert(CFG_STEP_START_SPS <= CFG_STEP_MAX_SPS, "la velocidad inicial no puede superar la de crucero");
+_Static_assert((CFG_JOG_MAX_STEPS >= 1u) && (CFG_JOG_MAX_STEPS <= 1000000u), "'mover' fuera de rango: el tiempo limite se calcula en uint32_t");
 _Static_assert((CFG_PORTIONS_MIN >= 1u) && (CFG_PORTIONS_MIN <= CFG_PORTIONS_MAX), "rango de porciones vacio");
 _Static_assert(CFG_PORTIONS_MAX <= CFG_PENDING_MAX, "una comida debe caber entera en la cola del dosificador");
 _Static_assert(CFG_PENDING_MAX <= 255u, "la cola cuenta porciones en uint8_t");
