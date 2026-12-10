@@ -37,7 +37,7 @@ página); interfaz, el peor de ventanas de hasta 301 s.
 
 C y R medidos por el firmware en la placa el 2026-11-25, sin carga y sin 12 V
 en el motor. Los peores casos de todo lo medido, con su RTA, están en el RET
-final (`ret.md` del repo, secciones 1 y 4). Requisitos completos en
+final (`ret-final.md` del repo, secciones 1 y 4). Requisitos completos en
 [requisitos/tabla-tareas.md](requisitos/tabla-tareas.md); análisis en
 [analysis/rta.py](analysis/rta.py).
 

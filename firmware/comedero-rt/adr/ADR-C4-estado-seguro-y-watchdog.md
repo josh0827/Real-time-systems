@@ -20,8 +20,8 @@ paro y tras un reinicio.
   desenclava cuando S1 lleva 100 ms suelto. La pulsación del paro se suprime
   en el driver de botones para que al soltarla no sea un OK que vuelva a pedir
   comida.
-- Medido: R = 39 a 45 µs disparado por consola. Con el botón y el motor dando
-  pasos, de la caída de S1 a EN en alto: **36,5 a 44,0 µs, media 38,1 µs**
+- Medido: R = 39 a 45 µs disparado por consola. Con el botón y el motor con
+  corriente (17 dando pasos, 2 en la pausa entre porciones), de la caída de S1 a EN en alto: **36,5 a 44,0 µs, media 38,1 µs**
   (19 paros, analizador, protocolo §2), contra D = 5 ms. El firmware da lo
   mismo más ~9 µs (46-47 µs), con dos casos lentos sin explicar (69 y 92 µs).
   Al soltar S1 el menú no hizo OK en ningún paro.

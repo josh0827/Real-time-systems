@@ -3,6 +3,8 @@ digital.csv de Logic 2 (una fila por cambio).
 
   python medicion/analiza_vcd.py medicion/capturas/c1_tareas.vcd.gz [--paro]
   (--paro: R del paro, D0 baja -> D1 sube, y grupos de rebotes de S1)
+  (--watchdog: de la interfaz colgada, D5 sube y no baja, al ultimo pulso del
+   display, D3, antes del reinicio; protocolo §6)
 """
 import csv
 import os
@@ -127,6 +129,31 @@ def main():
             grupos.append(g)
         print(f"S1: {len(grupos)} grupos de flancos; flancos por grupo:",
               [len(x) for x in grupos][:40])
+    if "--watchdog" in sys.argv:
+        sube5 = [t for t, v in ev[5] if v == 1]
+        baja5 = [t for t, v in ev[5] if v == 0]
+        sube3 = [t for t, v in ev[3] if v == 1]
+        tiempos = []
+        for t in sube5:
+            fin5 = next((b for b in baja5 if b > t), t_fin)
+            if fin5 - t < 0.3:      # un trabajo normal de la interfaz dura < 4 ms
+                continue
+            ultimo = t
+            for u in sube3:
+                if u <= t:
+                    continue
+                if u - ultimo > 0.010:   # el display se callo: la placa se reinicio
+                    break
+                ultimo = u
+            if t_fin - ultimo < 0.010:
+                print(f"cuelgue en t = {t:.4f} s: la captura acaba antes del reinicio")
+                continue
+            tiempos.append(ultimo - t)
+            print(f"cuelgue en t = {t:.4f} s, reinicio a los {(ultimo - t) * 1e3:.1f} ms (+2 ms como mucho)")
+        if tiempos:
+            print(f"watchdog: {len(tiempos)} disparos, peor {max(tiempos) * 1e3:.1f} ms (limite 1500)")
+        else:
+            print("watchdog: ningun cuelgue seguido de reinicio en esta captura")
 
 
 if __name__ == "__main__":

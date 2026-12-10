@@ -126,7 +126,7 @@ de D0. R = D1 sube menos D0 baja. 20 veces.
 | R medio | 45,2 µs | **38,1 µs** |
 
 **Resultado con el analizador, 2026-12-02**: 19 paros con S1 físico y el motor
-dando pasos, R de **36,5 a 44,0 µs, media 38,1 µs**, contra D = 5 ms (113 veces
+con corriente (17 dando pasos y 2 en la pausa entre porciones), R de **36,5 a 44,0 µs, media 38,1 µs**, contra D = 5 ms (113 veces
 de margen). Capturas válidas `c2_paro.vcd.gz` (2 paros), `c2_paro_b.vcd.gz` (6) y
 `c2_paro_c.vcd.gz` (11, 2 MHz). El firmware da lo mismo más ~9 µs (46 a 47 µs
 típicos), porque su R termina después de `job_end` y el pin EN sube antes.
@@ -292,14 +292,22 @@ Windows bloquea `pio.exe`; D3 a PA6 en CN10-13 y D4 a PB5 en CN10-29).
 
 ### 6. El watchdog dispara (REQ-COM-04, ADR-C4) (pendiente)
 
-Canales de la tabla de arriba; bastan D1 (EN), D2 (STEP), D3 (instr_disp) y D5
+**Solo con el USB** (un minuto, sin analizador): con comedero-rt grabado y la
+consola cerrada, `powershell -ExecutionPolicy Bypass -File
+tools\medir_watchdog.ps1`. Cuelga la interfaz 5 veces, cronometra desde el PC
+hasta el primer mensaje del arranque y guarda el registro con tiempos en
+`capturas/c6_watchdog_b_consola.log`. Es una cota por arriba: incluye atender la
+orden, el arranque y el USB. Probado con un puerto simulado, aún no con la placa.
+
+**Con el analizador.** Canales de la tabla de arriba; bastan D1 (EN), D2 (STEP), D3 (instr_disp) y D5
 (instr_ui). PulseView a 2 MHz, 10 s. Run, `servir 20` y, con el motor dando
 pasos (unos 3 s después), `colgar`. Repetir 5 veces.
 
 Qué se ve: D5 sube y ya no baja (la interfaz se quedó girando) y D3 sigue
 latiendo cada 2 ms, porque el display tiene más prioridad, hasta que la placa se
 reinicia. **Tiempo hasta el reinicio = último pulso de D3 menos la última subida
-de D5** (±2 ms). Debe quedar por debajo de 1,5 s. STEP también deja de salir en
+de D5** (±2 ms). Lo calcula `python
+medicion/analiza_vcd.py <vcd> --watchdog`. Debe quedar por debajo de 1,5 s. STEP también deja de salir en
 ese instante.
 
 Ojo con D1: durante el reinicio PC8 queda al aire, y una entrada al aire se lee
@@ -310,4 +318,4 @@ se mira con 12 V (`prueba-12v.md`, P7) o con una resistencia de 10 kΩ a 3,3 V.
 |---|---:|---:|---:|---:|---:|---:|
 | de la interfaz colgada al reinicio (ms) | ____ | ____ | ____ | ____ | ____ | ____ |
 
-Capturas: `c6_watchdog.vcd` y la consola en `c6_watchdog_b_consola.log`.
+Captura: `c6_watchdog.vcd`.

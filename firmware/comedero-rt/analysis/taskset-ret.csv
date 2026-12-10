@@ -1,4 +1,4 @@
-# Conjunto de tareas del RET final (ret.md, §1 y §4). Tiempos en microsegundos.
+# Conjunto de tareas del RET final (ret-final.md, §1 y §4). Tiempos en microsegundos.
 # Peor caso observado de cada numero en TODO lo medido sin carga sintetica:
 #   los cuatro registros del 2026-12-02 (653 s, `python3 medicion/peores_consola.py`)
 #   y, donde fue mayor, la ventana de 128 s del mismo dia (interfaz C y sec,
