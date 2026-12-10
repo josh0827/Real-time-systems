@@ -71,7 +71,9 @@ tiene cota (medido: 43 fallos).
 maqueta el display parpadea y el LED D2 queda encendido.
 
 **Watchdog** (`colgar`): la placa se reinició sola y el arranque dijo
-"Reinicio por el watchdog". El RTC siguió en hora.
+"Reinicio por el watchdog". El RTC siguió en hora. Registro:
+`capturas/c6_watchdog_consola.log` (sin marcas de tiempo; el tiempo hasta el
+reinicio se mide en §6).
 
 ## Capturas pendientes con el analizador
 
@@ -287,3 +289,25 @@ Windows bloquea `pio.exe`; D3 a PA6 en CN10-13 y D4 a PB5 en CN10-29).
   captura. El LED D2 (PA6, fallo de deadline) no se encendió. El mismo trabajo
   de la interfaz que en el superloop estira el display a 3,7 ms, aquí no lo
   toca: la prioridad lo aísla.
+
+### 6. El watchdog dispara (REQ-COM-04, ADR-C4) (pendiente)
+
+Canales de la tabla de arriba; bastan D1 (EN), D2 (STEP), D3 (instr_disp) y D5
+(instr_ui). PulseView a 2 MHz, 10 s. Run, `servir 20` y, con el motor dando
+pasos (unos 3 s después), `colgar`. Repetir 5 veces.
+
+Qué se ve: D5 sube y ya no baja (la interfaz se quedó girando) y D3 sigue
+latiendo cada 2 ms, porque el display tiene más prioridad, hasta que la placa se
+reinicia. **Tiempo hasta el reinicio = último pulso de D3 menos la última subida
+de D5** (±2 ms). Debe quedar por debajo de 1,5 s. STEP también deja de salir en
+ese instante.
+
+Ojo con D1: durante el reinicio PC8 queda al aire, y una entrada al aire se lee
+como 1 en el analizador. Un 1 ahí no prueba que el motor esté sin corriente: eso
+se mira con 12 V (`prueba-12v.md`, P7) o con una resistencia de 10 kΩ a 3,3 V.
+
+| | 1 | 2 | 3 | 4 | 5 | peor |
+|---|---:|---:|---:|---:|---:|---:|
+| de la interfaz colgada al reinicio (ms) | ____ | ____ | ____ | ____ | ____ | ____ |
+
+Capturas: `c6_watchdog.vcd` y la consola en `c6_watchdog_b_consola.log`.

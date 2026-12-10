@@ -8,6 +8,9 @@
        la seccion critica mas larga de una tarea de menos prioridad que tambien
        lo use. Con sem (sin herencia) no hay cota: una tarea de prioridad media
        puede alargar la seccion del dueno todo lo que quiera.
+       Con mutex tambien espera quien no usa el cerrojo pero queda entre el
+       dueno y el techo (aqui, el supervisor): el dueno corre con la prioridad
+       heredada y le pasa por delante (push-through blocking).
   S_i  tiempo que la propia tarea pasa dormida (la OLED esperando al I2C).
   J_i  latencia de liberacion del kernel (el hilo despierta un poco tarde).
 
@@ -16,6 +19,7 @@ Uso:
   python3 rta.py --cerrojo sem              lo mismo sin herencia
   python3 rta.py --retener 6 --carga 70 7   el experimento de inversion de la consola
   python3 rta.py --set interfaz=3000        que pasaria si la interfaz tardara 3 ms
+  python3 rta.py --csv analysis/taskset-ret.csv   los peores casos del RET final
 """
 import argparse
 import csv
@@ -44,7 +48,8 @@ def leer(ruta):
 
 
 def bloqueo(t, tareas, modo):
-    if not t["cerrojo"]:
+    techo = min((u["prio"] for u in tareas if u["cerrojo"]), default=math.inf)
+    if not t["cerrojo"] and (modo == "sem" or t["prio"] < techo):
         return 0.0
     menores = [u["sec"] for u in tareas if u["prio"] > t["prio"] and u["cerrojo"]]
     if not menores:
@@ -101,7 +106,15 @@ def main():
 
     U = sum(t["C"] / t["T"] for t in tareas if t["C"] is not None)
     print(f"cerrojo: {a.cerrojo}   retener: {a.retener:g} ms   carga: {a.carga or 'no'}")
-    print(f"U (con los C medidos) = {U:.3f}\n")
+    print(f"U (con los C medidos) = {U:.3f}")
+    # Pruebas por utilizacion: suficientes, para RM con D = T y sin bloqueo. Aqui
+    # solo orientan (D < T cuenta como densidad C/D); decide la RTA.
+    dens = [t["C"] / min(t["T"], t["D"]) for t in tareas if t["C"] is not None]
+    n = len(dens)
+    ll = n * (2 ** (1 / n) - 1)
+    hip = math.prod(d + 1 for d in dens)
+    print(f"Liu y Layland, n = {n}: {sum(dens):.3f} <= {ll:.3f}  {'pasa' if sum(dens) <= ll else 'no concluye'}")
+    print(f"Hiperbolica: {hip:.3f} <= 2  {'pasa' if hip <= 2 else 'no concluye'}\n")
     print(f"{'tarea':12} {'pr':>4} {'C(us)':>8} {'T(us)':>8} {'D(us)':>8} {'B(us)':>8} "
           f"{'R pred(us)':>11} {'R med(us)':>10}  veredicto")
     faltan = []

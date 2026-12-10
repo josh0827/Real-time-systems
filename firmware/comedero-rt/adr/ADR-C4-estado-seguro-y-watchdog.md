@@ -35,7 +35,12 @@ paro y tras un reinicio.
   vigilado terminó un trabajo dentro de su ventana (500 ms a 2 s). Vigila que
   estén **vivos**; los deadlines los vigila otra cosa (LED D2 y `tareas`).
 - Medido: `colgar` deja la interfaz girando, el supervisor se queda sin CPU, la
-  placa se reinicia y el arranque lo dice. El RTC sigue en hora.
+  placa se reinicia y el arranque lo dice. El RTC sigue en hora
+  (`medicion/capturas/c6_watchdog_consola.log`). El tiempo hasta el reinicio está
+  sin medir (protocolo §6).
+- Sin probar: la otra vía, en la que se cuelga un hilo de menos prioridad y es el
+  supervisor quien deja de alimentar el IWDG. `colgar` solo cuelga la interfaz,
+  que deja al supervisor sin CPU.
 - Y al revés: 12 ciclos de 2,5 s con una carga del 90 % en prio 1 (protocolo
   §3) hicieron perder miles de deadlines y el watchdog **no** mordió, porque
   todos los hilos siguieron terminando trabajos. Es lo buscado: vigila que

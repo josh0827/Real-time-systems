@@ -50,21 +50,31 @@ prioridad.
 | consola | 11 | por evento | - | - | - | al pedir comida | - | `rt_console.c` |
 | registro | 14 | - | - | - | - | no | - | `drv_log.c` |
 
-Utilización con los C medidos: **U = 0,132**. La CPU estuvo libre el 91,2 % del
-tiempo en la medida (el resto incluye el kernel y las ISR).
+La tabla conserva la primera medida (2026-11-25) y los valores que cambiaron el
+2026-12-02. El **RET final** usa el peor caso observado en todo lo medido sin
+carga: [../analysis/taskset-ret.csv](../analysis/taskset-ret.csv), que sale de
+[../medicion/peores_consola.py](../medicion/peores_consola.py) (653 s de
+registros, 0 fallos).
+
+Utilización con esos C: **U = 0,421**, o 0,207 si `ajustes` no escribe en flash
+(la cuenta carga una escritura de 21 ms cada 100 ms, y solo escribe tras 2 s sin
+cambios en el menú). La CPU estuvo libre del 90,4 al 91,2 % del tiempo.
 
 Secciones críticas más largas con el cerrojo de la APP (término B):
-interfaz 1573 µs, oled 177 µs, nivel 126 µs, dosificador 51 µs, reloj 20 µs.
-Con mutex, el dosificador puede esperar como mucho la de la interfaz.
+interfaz 2822 µs, nivel 270 µs, oled 229 µs, reloj 83 µs, ajustes 70 µs,
+dosificador 51 µs. Con mutex, el dosificador puede esperar como mucho la de la
+interfaz.
 
 Latencia de liberación (el hilo despierta después de su instante): hasta
-124 µs en el display, que solo tiene por encima al paro y a las ISR. Es del
-orden de un tick (100 µs): está anotado como pendiente de confirmar con el
-analizador.
+152 µs en el display, que solo tiene por encima al paro y a las ISR. No es un
+tick: crece cuando varios hilos despiertan a la vez (protocolo §1).
 
 ## Análisis
 
-`python3 analysis/rta.py` (ver [../analysis/rta.py](../analysis/rta.py)) con
-estos C: todas cumplen. La predicción queda por encima de lo medido en todas
+`python3 analysis/rta.py --csv analysis/taskset-ret.csv` (ver
+[../analysis/rta.py](../analysis/rta.py)): todas cumplen. Corregido el
+2026-12-10: al supervisor le faltaba el bloqueo por herencia (no usa el cerrojo,
+pero quien lo tiene le pasa por delante); la cuenta daba 3223 µs y se habían
+medido 3245. Ahora da 3638. La predicción queda por encima de lo medido en todas
 las tareas (del lado seguro), en parte porque el C medido ya incluye las ISR
 que la interrumpieron y la ISR de pasos se cuenta dos veces.

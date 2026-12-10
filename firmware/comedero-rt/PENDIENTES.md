@@ -75,6 +75,10 @@
 - [ ] Opcional para el RET (lab 6): desfasar unos ticks a las tareas de 10 ms
       y más lentas y volver a medir el jitter del display con `jitter_vcd.py`.
 - [ ] §1 con instr_pasos (CN10-18) en lugar de STEP para medir la ISR de pasos.
+- [ ] **Captura del watchdog con el analizador** (protocolo §6): la pide el RET
+      final. Hay registro de consola del 2026-11-25, sin tiempos.
+- [x] RTA del supervisor (2026-12-10): le faltaba el bloqueo por herencia.
+      Números del RET final en `analysis/taskset-ret.csv`.
 
 ## Decisiones
 
