@@ -1,12 +1,28 @@
 # RET — Timing Evidence Report
 
 **Team:** Joshua Marín Castrillón · Ismael Cortés Ramírez
-**Boards:** NUCLEO-L476RG (weeks 1–2) · ESP32-C6-DevKitC (from week 3)
+**Boards:** NUCLEO-L476RG (weeks 1–2) · ESP32-C6-DevKitC (from week 3) · NUCLEO-L476RG on the cat feeder rig (final project)
 **Optional comparison:** ESP32-S3-DevKitC
 **Living** document: updated every week; handed in at the workshop (week 7, tag
-`workshop`) and at the close (week 14). The course went from 16 to 14 weeks on
+`workshop`) and at the close (week 14, tag
+[`final`](https://github.com/josh0827/Real-time-systems/tree/final)). The course went from 16 to 14 weeks on
 2026-10-21.
 House rule: *"show me the trace"* — every timing claim cites a measurement.
+
+## Final hand-in: where everything is
+
+Two systems, one report. Weeks 1 to 6 are the SoilSense Control **node**. The
+final project is **comedero RT**: the cat feeder we built for Estructuras
+Computacionales, same NUCLEO-L476RG and same wiring, moved from a superloop to
+Zephyr ([`firmware/comedero-rt`](firmware/comedero-rt/README.md), in Spanish).
+
+| Asked for | Node (weeks 1 to 6) | Final project (comedero RT) |
+|---|---|---|
+| REQs in EARS, task set with measured C_i | [§1](#1-the-system-and-its-task-set) | [§1, final project](#final-project-comedero-rt-requirements-and-task-set) |
+| ADR-001, 002, 005 | [§2](#2-adrs) | last paragraph of each ADR |
+| ADR-006 | n/a | [§2, ADR-006](#adr-006-safe-state-latched-stop-and-a-supervised-watchdog) |
+| U, test, RTA with blocking against the measurement | [§4](#4-schedulability-analysis) | [§4, final project](#final-project-schedulability-of-comedero-rt) |
+| Safe state and the watchdog firing | n/a | [§5](#5-functional-safety-final-project) |
 
 ## 1. The system and its task set
 
@@ -55,6 +71,60 @@ kernel's per-job cost. Liu & Layland and the hyperbolic test pass with room, and
 the RTA with blocking puts every task under its deadline (§4). Two requirements
 failed with U at 5 %, whatever the tests said: the e-stop path and `calib`.
 Week 6 fixed both at the source (ADR-005).
+
+### Final project: comedero RT, requirements and task set
+
+A stepper motor (A4988 driver) turns a rotor that drops food by portions; an
+HC-SR04 reads the hopper level; a 7-segment display, an OLED and three buttons
+are the interface. Everything below was measured on the rig **without the
+motor's 12 V supply**: STEP and EN are the real signals, the rotor did not turn.
+
+| ID | Requirement | Type | Result |
+|---|---|---|---|
+| REQ-COM-01 | While the motor is energised, when S1 is pressed, the system shall remove the motor current (EN of the A4988 high) within 5 ms. | Hard | **passes**: 36.5 to 44.0 µs, 19 stops, analyzer |
+| REQ-COM-02 | When a stop occurs, the system shall cancel the batch in progress and shall not move the motor again until S1 has been released for 100 ms; that press shall not count as OK in the menu. | Hard | **passes**: 18 button stops, none acted as OK |
+| REQ-COM-03 | While the motor moves, the system shall output each STEP pulse on its period (625 µs at 1600 steps/s), with the ramp computed before the next step. | Hard | **passes**: ≤ 1.0 µs peak to peak, also with 90 % load at priority 1 |
+| REQ-COM-04 | If a watched thread does not finish a job within its window (500 ms to 2 s), the system shall stop feeding the IWDG and the board shall reset within 1.5 s, with the motor de-energised. | Hard | **bites** (console, §5); time to reset `____` |
+| REQ-COM-05 | The system shall refresh one digit of the display every 2 ms. | Firm | **passes**: 0 misses in 326,295 jobs |
+| REQ-COM-06 | The system shall sample the buttons every 5 ms, with a 20 ms debounce. | Firm | **passes**: 0 in 130,517 |
+| REQ-COM-07 | The system shall advance the feeder's state machine every 10 ms. | Hard | **passes**: 0 in 65,259 |
+| REQ-COM-08 | When the HC-SR04 delivers a sample (every 60 ms), the system shall filter it before the next one. | Firm | **passes**: 0 in 10,877 |
+| REQ-COM-09 | The system shall serve the interface (menu, LEDs, buzzer) every 20 ms. | Soft | **passes**: 0 in 32,629 |
+| REQ-COM-10 | When the screen changes, the system shall send the changed pages to the OLED within 100 ms. | Soft | **passes**: R ≤ 26.4 ms |
+| REQ-COM-11 | When the minute of a scheduled meal arrives, the system shall request it exactly once (RTC read every 200 ms). | Soft | **passes**: R ≤ 3.54 ms; "once" by host tests T03, T14 and T16 |
+| REQ-COM-12 | When a setting changes, the system shall save it to flash within 1 s after 2 s without changes, without delaying any hard task. | Soft | **passes**: R ≤ 23.8 ms, 0 misses elsewhere |
+
+**Measured task set.** Priorities by deadline (lower number, higher priority);
+only the stop leaves that order, on top because of its criticality. The firmware
+columns are the worst value seen in every run without synthetic load: four
+console logs of 2026-12-02, 653 s in total, reduced by
+[`peores_consola.py`](firmware/comedero-rt/medicion/peores_consola.py), plus the
+few higher values noted in
+[`taskset-ret.csv`](firmware/comedero-rt/analysis/taskset-ret.csv), the file the
+RTA reads. `C_i` is the CPU time of the thread in its worst job (kernel runtime
+counters); the analyzer column is the width of the task's pin
+(`c1_tareas.vcd.gz`, 12 MHz).
+
+| Task | Req. | Type | Prio | T | D | **C_i** firmware | **C_i** analyzer | R worst measured | Uses the lock |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| Step ISR (TIM2) | COM-03 | Hard | IRQ 0 | 625 µs | 625 µs | 4.52 µs | `____` | `____` | no |
+| HC-SR04 ISR (TIM3) | COM-08 | Firm | IRQ 1 | 60 ms | n/a | 112.1 µs ¹ | `____` | `____` | no |
+| `paro` (stop) | COM-01, 02 | Hard | 1 | sporadic, ≥ 30 ms | 5 ms | 30 µs | not captured | 44.0 µs analyzer, 92 µs firmware ² | no |
+| `display` | COM-05 | Firm | 2 | 2 ms | 2 ms | 62 µs | 41.0 µs | 210 µs | no |
+| `botones` (buttons) | COM-06 | Firm | 3 | 5 ms | 5 ms | 27 µs | not captured | 275 µs | no |
+| `dosificador` (feeder) | COM-07, 02 | Hard | 4 | 10 ms | 10 ms | 69 µs | 61.5 µs | 343 µs | yes |
+| `interfaz` (menu) | COM-09 | Soft | 5 | 20 ms | 20 ms | 2711 µs | 1662 µs ³ | 3147 µs | yes |
+| `nivel` (level) | COM-08 | Firm | 6 | 60 ms | 60 ms | 119 µs | not captured | 2559 µs | yes |
+| `supervisor` | COM-04 | Hard | 7 | 100 ms | 100 ms | 38 µs | not captured | 3245 µs | no |
+| `oled` | COM-10 | Soft | 8 | 50 ms | 100 ms | 744 µs, plus about 23.8 ms asleep on I2C | not captured | 26,423 µs | yes |
+| `reloj` (clock, meals) | COM-11 | Soft | 9 | 200 ms | 200 ms | 98 µs | not captured | 3540 µs | yes |
+| `ajustes` (settings) | COM-12 | Soft | 10 | 100 ms | 1 s | 21,389 µs writing flash, 60 µs otherwise | not captured | 23,763 µs | yes |
+
+¹ Worst seen, including the priority-0 interrupts that cut it; about 16 µs
+without them. ² The firmware's R ends after the bookkeeping, about 9 µs after EN
+rises. Of 59 stops it logged, two were slow (69 and 92 µs) and the analyzer saw
+neither: not explained yet. ³ Another capture: that one did not contain the
+longest menu redraw.
 
 ## 2. ADRs
 
@@ -111,6 +181,20 @@ fixes that one command and leaves the next blocking call to break the same
 requirements. Relying on the C6's UART FIFO fixed a property of one driver, not
 the architecture.
 
+**In the final project.** Same decision, measured again on one board with both
+firmwares (2026-12-02, analyzer). The feeder's superloop never blocks on
+purpose, yet redrawing the OLED makes one turn in every 100 ms last up to
+2.72 ms (22.4 µs typical), and everything waits for it:
+
+| | Superloop | Kernel |
+|---|---:|---:|
+| Display latch period (nominal 2 ms) | 1103 to 3721 µs | **1920 to 2074 µs** |
+| S1 pressed to motor without current | 837 to 1251 ms, 14 long presses; a short press does not stop it | **36.5 to 44.0 µs**, 19 stops |
+
+The menu costs the same CPU in both; in the kernel it runs below the display.
+The application layer moved without changing a line. Detail:
+[ADR-C1](firmware/comedero-rt/adr/ADR-C1-superloop-a-kernel.md).
+
 ### ADR-002: Node mutual-exclusion policy, a priority-inheritance mutex
 
 **Status:** accepted (week 6, 2026-10-21), on the three lock regimes measured in
@@ -165,6 +249,20 @@ it would also hold back sampling, which never touches the PI state. Priority
 ceiling (Buttazzo §7.7) bounds B the same way and also prevents chained
 blocking, but Zephyr's `k_mutex` only inherits, and with a single lock there is
 no chain to prevent.
+
+**In the final project.** One `k_mutex` guards the whole application layer. The
+experiment: the clock (priority 9) holds the lock for 6 ms of CPU while a 70 %
+load runs at priority 7, between it and the feeder (priority 4, D = 10 ms).
+Analyzer, 2026-12-02, `c4_inversion.vcd.gz`:
+
+| Application lock | Feeder's worst R, analyzer / firmware | Feeder jobs over 10 ms |
+|---|---:|---:|
+| `k_sem` | 28.81 / 29.05 ms | 45 of 847 |
+| `k_mutex` | **6.36 / 6.61 ms** | **0** of 776 |
+
+What does not need the lock does not take it: the stop, the display, the
+buttons, the I2C transfer and the flash erase all run outside. Detail:
+[ADR-C3](firmware/comedero-rt/adr/ADR-C3-cerrojo-de-la-app.md).
 
 ### ADR-005: E-stop and `calib` fixed at the source
 
@@ -230,6 +328,62 @@ e-stop thread both keep a hand-off on the path; the job that sees the
 overpressure is the one that can act on it. For `calib`, cutting rounds or the
 settle time changes the sensor procedure, which is not ours to change; keeping
 the 1 kHz tick and sleeping 2 ms per settle breaks the deadline, as measured.
+
+**In the final project.** The same two ideas. The stop acts where it is
+detected: the S1 interrupt wakes the highest-priority thread, which raises EN
+itself instead of asking the feeder's state machine (up to 10 ms later) or
+waiting for the application lock (up to 2.82 ms). Result: 44.0 µs at worst
+against 5 ms. And the step timing does not depend on a thread at all: TIM2
+outputs the pulses and its ISR only loads the next period. With a 90 % load at
+priority 1 the display loses thousands of deadlines and STEP stays within
+0.67 µs peak to peak (`c3_carga.vcd.gz`). Detail:
+[ADR-C2](firmware/comedero-rt/adr/ADR-C2-pasos-por-timer.md) and
+[ADR-C4](firmware/comedero-rt/adr/ADR-C4-estado-seguro-y-watchdog.md).
+
+### ADR-006: Safe state, latched stop and a supervised watchdog
+
+**Status:** accepted for comedero RT (2026-12-02). The stop is measured with the
+analyzer; the watchdog has been seen to bite, but its time to reset is not
+measured yet (§5).
+
+**Context.** The feeder moves a motor unattended. Two things can go wrong: a
+person needs it to stop now, or the software dies with the motor energised. A
+watchdog fed from a timer callback or an ISR covers neither, because those keep
+running when a thread hangs.
+
+**Decision.**
+
+1. **Safe state: motor without current** (EN of the A4988 high). The rotor does
+   not turn and no food falls. The driver leaves it there at boot, after each
+   batch and after a stop.
+2. **Latched stop.** S1 wakes the `paro` thread (priority 1), which raises EN,
+   stops TIM2 and latches the driver: until S1 has been released for 100 ms,
+   any request to move is refused. It takes no lock.
+3. **Supervised watchdog.** The IWDG (1000 ms, its own oscillator) is fed only
+   by `supervisor`, every 100 ms, and only if each watched thread finished a job
+   within its window: 500 ms for display, buttons, feeder, menu and level, 1 s
+   for the clock, 2 s for the OLED and the settings.
+
+**Justification (with numbers).** Stop: 36.5 to 44.0 µs over 19 button presses
+with STEP running, mean 38.1 µs, D = 5 ms. Watchdog: hanging the menu thread
+resets the board, and the next boot reports the watchdog as the cause (§5). It
+does not bite when it should not: 12 cycles of 2.5 s with a 90 % load at
+priority 1 lost thousands of deadlines and caused no reset, because every thread
+kept finishing jobs. The watchdog checks that threads are alive; missed
+deadlines light LED D2.
+
+**Cost, acknowledged.** The supervisor takes at most 38 µs every 100 ms. After a
+hang the board has no menu until the reset, about 1 s by design (not measured).
+While the board resets,
+PC8 floats for a few milliseconds and nothing pulls EN up, so the A4988 may
+energise the coils without stepping; a 10 kΩ resistor from EN to 3.3 V would
+close that gap and is not fitted.
+
+**Alternatives rejected.** Feeding the IWDG from a timer or from the idle thread:
+the first hides a hung thread, the second would reset on mere overload. Stopping
+through the feeder's state machine: adds its 10 ms period and the lock's
+blocking to the one path that must not wait. Resetting on a missed deadline: a
+late menu redraw is not a reason to restart the feeder.
 
 ## 3. Evidence by week
 
@@ -1063,6 +1217,35 @@ each other). The counters have been on since week 4, because
 `CONFIG_THREAD_ANALYZER` selects them. Before, 98.2 % of the duration is CPU;
 the remaining 7 ms are the threads above preempting it.
 
+### Final project: comedero RT (NUCLEO-L476RG)
+
+Method, channels and every reading:
+[`medicion/protocolo.md`](firmware/comedero-rt/medicion/protocolo.md). Files in
+[`medicion/capturas/`](firmware/comedero-rt/medicion/capturas/LEEME.md).
+
+| Evidence | What it shows | Verifies |
+|---|---|---|
+| `c1_tareas.vcd.gz`, `c1_consola.log` | C_i of display, feeder and menu; 301 s without a miss | COM-05 to 09 |
+| `c2_paro*.vcd.gz` and their logs | 19 stops, S1 to EN: 36.5 to 44.0 µs | COM-01, 02 |
+| `c3_carga.vcd.gz`, `c3_consola.log` | STEP at 624.2 to 624.3 µs with and without load | COM-03 |
+| `c4_inversion.vcd.gz`, `c4_consola.log` | `k_sem` against `k_mutex`, alternating every 5 s | COM-07, ADR-002 |
+| `c5_*.vcd.gz` | the superloop baseline, and the kernel's latch with the same menu use | ADR-001 |
+| `c6_watchdog_consola.log` | the watchdog resets the board (console, no analyzer) | COM-04, in part |
+
+STEP reads 624.3 µs and not 625 because the board runs on its internal RC
+oscillator, 0.11 % fast against the analyzer's crystal.
+
+**What fell short.**
+
+- The watchdog's time to reset has no analyzer capture (§5).
+- Nothing here was measured with 12 V on the motor.
+- The two slow stops (69 and 92 µs) are not explained. They are 54 times under
+  the deadline, but they are the worst cases.
+- The step ISR was timed by the firmware only; its pin was not wired.
+- The display starts up to 86 µs late when it wakes in the same tick as the
+  10 ms group, against 25 µs otherwise. Offsetting those tasks by a few ticks
+  should remove it; not tried.
+
 ## 4. Schedulability analysis
 
 The node as measured in §1 (ESP32-C6, ADR-002 and ADR-005 in), run through
@@ -1134,7 +1317,107 @@ detection.
 To run: `python3 analysis/rta.py --add <name>,<prio>,<C_us>,<ovh_us>,<T_us>` for
 each, then U, both tests and the RTA verdict go here.
 
+### Final project: schedulability of comedero RT
+
+`python3 analysis/rta.py --csv analysis/taskset-ret.csv`, from
+`firmware/comedero-rt`; output saved in
+[`rta-ret-salida.txt`](firmware/comedero-rt/analysis/rta-ret-salida.txt). The
+task set is the one in §1, ISRs included.
+
+**Utilisation.** U = **0.421**. Half of it is one pessimistic row: `ajustes` is
+charged a 21.4 ms flash write every 100 ms, when it only writes after 2 s
+without changes in the menu. Without the write, U = 0.207. Measured idle time:
+90.4 to 90.8 %.
+
+**Tests applied.** With C / min(T, D) per task, the sum is 0.426. Liu & Layland
+for n = 12 asks ≤ 0.714: **pass**. Hyperbolic, 1.486 ≤ 2: **pass**. Both assume
+rate-monotonic priorities, D = T and no blocking, which this set does not meet
+exactly, so they are a first filter and the RTA decides.
+
+**RTA with blocking**, against the worst R measured (times in µs):
+
+`R_i = J_i + w_i`, `w_i = C_i + S_i + B_i + Σ ⌈(w_i + J_h) / T_h⌉ C_h`
+
+| Task | C_i | B_i | **R_i, RTA** | R_i, measured | D_i | |
+|---|---:|---:|---:|---:|---:|---|
+| paro | 30 | 0 | **195** | 92 | 5000 | R ≤ D |
+| display | 62 | 0 | **361** | 210 | 2000 | R ≤ D |
+| botones | 27 | 0 | **388** | 275 | 5000 | R ≤ D |
+| dosificador | 69 | 2822 | **3363** | 343 | 10,000 | R ≤ D |
+| interfaz | 2711 | 270 | **3522** | 3147 | 20,000 | R ≤ D |
+| nivel | 119 | 229 | **3600** | 2559 | 60,000 | R ≤ D |
+| supervisor | 38 | 229 | **3638** | 3245 | 100,000 | R ≤ D |
+| oled | 744 | 83 | **32,284** | 26,423 | 100,000 | R ≤ D |
+| reloj | 98 | 70 | **4388** | 3540 | 200,000 | R ≤ D |
+| ajustes | 21,389 | 0 | **29,620** | 23,763 | 1,000,000 | R ≤ D |
+
+J is the kernel's wake-up latency (152 µs, the worst of the display; 48 µs for
+the stop) and S the 23.8 ms the OLED thread sleeps on I2C (computed from the bus
+speed). B is the longest section of a lower task that uses the lock. The
+supervisor does not use it and still carries a B: whoever holds the lock can
+inherit priority 4 and run ahead of it (push-through blocking, as in the node).
+
+Every measurement is under its bound. The feeder is the farthest, 343 against
+3363, because its bound assumes it asks for the lock just as the menu starts its
+longest section. In practice both are released in the same tick, the feeder goes
+first, and the menu is done well before the feeder's next release: the worst
+wait seen without load was 78 µs.
+
+**The forced case.** With the 6 ms hold and the 70 % load of ADR-002
+(`--retener 6 --carga 70 7`):
+
+| Feeder, D = 10 ms | RTA | Firmware | Analyzer |
+|---|---:|---:|---:|
+| `k_mutex` | 6798 µs | 6605 µs | 6361 µs |
+| `k_sem` | no bound | 29,048 µs | 28,809 µs |
+
+**Where the model fell short.** Twice the measurement was above the prediction.
+With the C_i of 2026-11-25 the forced case gave 6533 µs and the board reached
+6605. And the supervisor was predicted 3223 µs and measured 3245, because the
+script left out its push-through blocking; fixed on 2026-12-10. The cost of
+waking several threads in one tick is still not a term of its own: it enters
+only through J and the worst C_i, so the 3 % margin of the forced case should
+not be read as precision.
+
 ## 5. Functional safety (final project)
 
-Declared safe state (failure ⇒ valve closed), watchdog, and the evidence of the
-fail-safe firing.
+**Safe state: motor without current** (EN of the A4988 high). Any failure must
+end there. Design and reasons in ADR-006.
+
+| Failure | Who reacts | Measured |
+|---|---|---|
+| A person needs it to stop | S1 → `paro`, priority 1, no lock | 36.5 to 44.0 µs to EN high, 19 stops (D = 5 ms) |
+| A thread hangs | `supervisor` stops feeding, the IWDG resets the board | resets, cause confirmed at boot; time to reset `____` (limit 1.5 s) |
+| Overload, every thread alive | nobody resets; LED D2 reports the misses | 12 cycles of 2.5 s at 90 % load, priority 1: 0 resets |
+
+**The watchdog firing.** Console order `colgar` ("hang"): the menu thread spins
+forever at priority 5, the supervisor (priority 7) gets no CPU and the IWDG runs
+out. From
+[`c6_watchdog_consola.log`](firmware/comedero-rt/medicion/capturas/c6_watchdog_consola.log),
+2026-11-25:
+
+```text
+colgar
+la interfaz se cuelga; el*** Booting Zephyr OS build v4.4.0-13771-gb9df9f46ae46 ***
+
+Comedero RT (Zephyr 4.4.99, nucleo_l476rg). Ajustes leidos de la flash.
+Reloj del sistema 80000000 Hz, tick 10000 Hz
+*** Reinicio por el watchdog: un hilo dejo de reportar ***
+watchdog: IWDG a 1000 ms, lo alimenta el supervisor
+[...]
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+```
+
+The message is cut in half because the thread that prints it is starved too.
+After the reset the firmware reads the reset cause ("Reinicio por el watchdog")
+and the status line reports the motor without current.
+
+**What this does not prove yet.**
+
+- **How long it takes.** The log has no timestamps. The analyzer capture is
+  described in `protocolo.md` §6: from the menu's pin staying high to the last
+  pulse of the display's.
+- **The other path.** If a thread *below* the supervisor hangs, the supervisor
+  keeps running and must decide not to feed. That branch is written and has not
+  been exercised.
+- **The motor turning.** It was idle in this test, and there were no 12 V.
