@@ -1240,7 +1240,7 @@ superloop on the same board as the baseline. Project moved to this repo.
 
 **2026-12-09.** Corrected the explanation of the HC-SR04 ISR in ADR-C3.
 
-**2026-12-10.** Final project written into the RET. Worst values of all the logs
+**2026-12-10.** Final project written as its own report, `ret-final.md`. Worst values of all the logs
 collected by `medicion/peores_consola.py` into `analysis/taskset-ret.csv`.
 
 </details>
@@ -1305,11 +1305,12 @@ set.
 | U / deadline misses without load | 0.421 / 0 in 653 s |
 | Watchdog | resets the board; time to reset not measured |
 
-ADR-006 accepted; ADR-001, 002 and 005 confirmed on a second system. RET §1 to §5.
+ADR-001, 002, 005 and 006 of the feeder accepted: `ret-final.md`.
 
 ### Open items
 
-- **Watchdog with the analyzer**: protocol §6, time from the hang to the reset.
+- **Watchdog's time to reset**: protocol §6, over USB (`tools/medir_watchdog.ps1`)
+  or with the analyzer.
 - **Supervisor's other branch**: hang a thread below it and see it stop feeding.
 - **12 V**: `medicion/prueba-12v.md`, with the motor turning.
 - **Two slow stops** (69 and 92 µs) without an explanation.
