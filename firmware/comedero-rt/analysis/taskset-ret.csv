@@ -1,0 +1,25 @@
+# Conjunto de tareas del RET final (ret-final.md, §1 y §4). Tiempos en microsegundos.
+# Peor caso observado de cada numero en TODO lo medido sin carga sintetica:
+#   los cuatro registros del 2026-12-02 (653 s, `python3 medicion/peores_consola.py`)
+#   y, donde fue mayor, la ventana de 128 s del mismo dia (interfaz C y sec,
+#   ajustes C; protocolo.md y PENDIENTES.md), la primera prueba con la APP v1.1.0
+#   (isr_pasos) y c3_consola.log (isr_hcsr04). Paro: R de 92 us, protocolo §2.
+# taskset.csv se queda como estaba: con el se hicieron las cuentas del ADR-C3.
+# J_us: latencia de despertar, peor del display (152); la del paro es la suya (48).
+# S_us: OLED dormida en el I2C, calculado: 8 paginas x 132 bytes x 9 bits / 400 kHz.
+# ajustes: C con escritura en flash, cargada cada 100 ms. Solo escribe tras 2 s sin
+#   cambios en el menu: es muy pesimista (sin escritura C = 60).
+# ____ = sin medir (no se rellena a ojo).
+nombre,tipo,prio,T_us,D_us,C_us,J_us,S_us,cerrojo,sec_us,R_medido_us
+isr_pasos,isr,-2,625,625,4.52,0,0,no,0,____
+isr_hcsr04,isr,-1,60000,60000,112.1,0,0,no,0,____
+paro,dura,1,30000,5000,30,48,0,no,0,92
+display,firme,2,2000,2000,62,152,0,no,0,210
+botones,firme,3,5000,5000,27,152,0,no,0,275
+dosificador,dura,4,10000,10000,69,152,0,si,51,343
+interfaz,blanda,5,20000,20000,2711,152,0,si,2822,3147
+nivel,firme,6,60000,60000,119,152,0,si,270,2559
+supervisor,dura,7,100000,100000,38,152,0,no,0,3245
+oled,blanda,8,50000,100000,744,152,23800,si,229,26423
+reloj,blanda,9,200000,200000,98,152,0,si,83,3540
+ajustes,blanda,10,100000,1000000,21389,152,0,si,70,23763

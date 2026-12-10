@@ -1,0 +1,32 @@
+# Conjunto de tareas del comedero RT. Tiempos en microsegundos.
+# C_us y R_medido_us: medidos por el propio firmware (comando "tareas") en la
+#   NUCLEO-L476RG el 2026-11-25, ventana de 28,5 s con 3 porciones servidas y un
+#   paro, sin carga. C es la CPU que gasto el hilo en el peor trabajo (incluye
+#   las ISR que lo interrumpieron). Falta confirmarlos con el analizador.
+# J_us: latencia de liberacion del kernel (despertar del hilo); 124 us medido
+#   en el display, el hilo periodico de mas prioridad.
+# S_us: tiempo que el hilo pasa dormido dentro de su trabajo (I2C de la OLED);
+#   calculado: 8 paginas x 132 bytes x 9 bits / 400 kHz = 23,8 ms.
+# cerrojo: si la tarea toma el cerrojo de la APP; sec_us = su seccion critica mas larga.
+# 2026-12-02: interfaz (C 2711, sec 2822, R 3126) e isr_hcsr04 (112) suben a los
+#   peores medidos ese dia en ventanas de hasta 301 s. Con ellos la RTA del caso
+#   --retener 6 --carga 70 7 con mutex da 6606 us y el firmware midio 6605.
+# 2026-12-09: los 112 us de isr_hcsr04 son el peor caso observado CON las ISR de
+#   prioridad 0 que la cortan; sin cortes dura unos 16 us. La ISR no se hizo mas
+#   lenta, se midio mas tiempo. El casi empate 6606/6605 no valida el modelo (ADR-C3).
+# ajustes: C y R con escritura en flash (borrado de pagina ~21 ms con espera activa
+#   a BSY, fuera del cerrojo), medidos el 2026-12-02 cambiando un horario en el menu.
+# ____ = sin medir (no se rellena a ojo).
+nombre,tipo,prio,T_us,D_us,C_us,J_us,S_us,cerrojo,sec_us,R_medido_us
+isr_pasos,isr,-2,625,625,4,0,0,no,0,____
+isr_hcsr04,isr,-1,60000,60000,112,0,0,no,0,____
+paro,dura,1,30000,5000,8,0,0,no,0,45
+display,firme,2,2000,2000,46,124,0,no,0,165
+botones,firme,3,5000,5000,23,124,0,no,0,230
+dosificador,dura,4,10000,10000,68,124,0,si,51,318
+interfaz,blanda,5,20000,20000,2711,124,0,si,2822,3126
+nivel,firme,6,60000,60000,51,124,0,si,126,172
+supervisor,dura,7,100000,100000,14,124,0,no,0,448
+oled,blanda,8,50000,100000,461,124,23800,si,177,11929
+reloj,blanda,9,200000,200000,35,124,0,si,20,565
+ajustes,blanda,10,100000,1000000,21389,124,0,si,8,23451

@@ -1,0 +1,101 @@
+﻿borrar
+estadisticas a cero
+> servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=69 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 4 porciones (~20 g)
+servir 20
+pedidas 20 porciones
+> sirviendo 20 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+tareas
+
+ventana: 47721 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5       15      0        8        8       62       42      48      0       0   0.0
+display       2      2      2    23861      0       57       35      193       84     152      0       0   3.4
+botones       3      5      5     9544      0       19       13      259      114     239      0       0   0.8
+dosificador   4     10     10     4772      0       69       26      326      240     293      5      51   0.6
+interfaz      5     20     20     2386      0     2055      388     2435      691     361      3    2125   2.1
+nivel         6     60     60      796      0       61       27      189       64     138    129     127   0.0
+supervisor    7    100    100      477      0       20       14      456      409     437      0       0   0.0
+oled          8     50    100      954      0      744      110    23727      981     493      2     176   0.2
+reloj         9    200    200      238      0       41       35      749      581     708      5      23   0.0
+ajustes      10    100   1000      477      0       26       23      816      605     786      5       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      3       6   0.0
+carga        12     10      0     4772      0       14        8     2561      554    2547      0       0   0.3
+registro     14      0      0        0      0        0        0        0        0       0      0       0   0.3
+CPU libre (idle): 90.4 %
+ISR pasos (TIM2): 7027 veces, peor 320 ciclos = 4.00 us
+ISR HC-SR04 (TIM3): 2388 veces, peor 3094 ciclos = 38.67 us
+paros con motor: 12; S1 sin motor: 3; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> estado
+hora 12:24:15 | dosificador libre, pendientes 0, servidas 177, fallos 0
+tolva con lectura: 114 mm, 0 % (BAJA) | eco 668 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 

@@ -1,0 +1,115 @@
+﻿borrar
+estadisticas a cero
+> servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+12:00 comida programada (mascara 0x02): 4 porciones
+servidas 9 porciones (~45 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 2 porciones (~10 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+ajustes guardados en flash
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+tareas
+
+ventana: 162153 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5       20      0       30        8       61       41      46      0       0   0.0
+display       2      2      2    81077      0       62       35      210       84     141      0       0   3.4
+botones       3      5      5    32431      0       24       13      275      115     256      0       0   0.8
+dosificador   4     10     10    16216      0       68       26      343      240     309     78      51   0.6
+interfaz      5     20     20     8108      0     2705      415     3147      719     378     12    2775   2.2
+nivel         6     60     60     2703      0      119       27     2559      135    2507    213     270   0.0
+supervisor    7    100    100     1622      0       38       14     3245      856    3225      0       0   0.0
+oled          8     50    100     3243      0      743      103    26423      889    3281      3     229   0.2
+reloj         9    200    200      811      0       98       35     3540     1063    3499      6      83   0.0
+ajustes      10    100   1000     1622      0    21386       37    23461     1105    3577      8      67   0.0
+consola      11      0      0        0      0        0        0        0        0       0      3       3   0.0
+carga        12     10      0    16215      0       30        8    23512      572   23498      0       0   0.3
+registro     14      0      0        0      0        0        0        0        0       0      0       0   0.0
+CPU libre (idle): 90.6 %
+ISR pasos (TIM2): 51328 veces, peor 356 ciclos = 4.45 us
+ISR HC-SR04 (TIM3): 8109 veces, peor 8895 ciclos = 111.18 us
+paros con motor: 2; S1 sin motor: 18; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> estado
+hora 12:02:23 | dosificador libre, pendientes 0, servidas 172, fallos 0
+tolva con lectura: 114 mm, 0 % (BAJA) | eco 669 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 

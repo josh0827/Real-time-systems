@@ -1,0 +1,223 @@
+# Consola de la placa (COM virtual, 115200), 2026-11-25 hacia las 17:10: primera prueba
+# completa del firmware, con el watchdog al final (orden `colgar`). Sin analizador.
+# Las lineas "#####" las puso el script que enviaba las ordenes; el resto es la placa.
+# No lleva marcas de tiempo: prueba que el watchdog muerde, no cuanto tarda.
+# Aqui sem y mutex dan lo mismo porque esa version retenia con k_busy_wait (ADR-C3).
+
+##### arranque
+*** Booting Zephyr OS build v4.4.0-13771-gb9df9f46ae46 ***
+
+Comedero RT (Zephyr 4.4.99, nucleo_l476rg). Ajustes leidos de la flash.
+Reloj del sistema 80000000 Hz, tick 10000 Hz
+watchdog: IWDG a 1000 ms, lo alimenta el supervisor
+escribe 'ayuda'
+> OLED: contesta en 0x3C
+
+##### estado
+estado
+hora 12:02:38 | dosificador libre, pendientes 0, servidas 0, fallos 0
+tolva con lectura: 55 mm, 50 % | eco 322 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 
+##### tareas
+tareas
+
+ventana: 11505 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)   D(ms)  trabajos fallos   Rmax(us)  Rmed(us) lat(us)  B(us)   sec(us)  CPU%
+paro          1      0       5         0      0          0         0       0      0         0   0.0
+display       2      2       2      5753      0        134        76     100      0         0   3.0
+botones       3      5       5      2301      0        191       101     179      0         0   0.7
+dosificador   4     10      10      1151      0        249       211     225      3        12   0.5
+interfaz      5     20      20       575      0       1665       555     287      3      1376   1.6
+nivel         6     60      60       191      0         50        49      26      2        13   0.0
+supervisor    7    100     100       115      0        363       360     351      0         0   0.0
+oled          8     50     100       230      0      24571      1019     398      2       161   0.2
+reloj         9    200     200        57      0        572       485     533      2        26   0.0
+ajustes      10    100    1000       115      0        709       505     685      2        10   0.0
+consola      11      0       0         0      0          0         0       0      3         6   0.0
+carga        12     10       0      1151      0       1756       461    1750      0         0   0.2
+registro     14      0       0         0      0          0         0       0      0         0   0.3
+CPU libre (idle): 91.7 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 575 veces, peor 1249 ciclos = 15.61 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> 
+##### borrar
+borrar
+estadisticas a cero
+> 
+##### servir 1
+servir 1
+pedidas 1 porciones
+> sirviendo 1 porciones
+servidas 1 porciones (~5 g)
+
+##### estado
+estado
+hora 12:02:49 | dosificador libre, pendientes 0, servidas 1, fallos 0
+tolva con lectura: 55 mm, 50 % | eco 322 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 
+##### tareas
+tareas
+
+ventana: 4687 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)   D(ms)  trabajos fallos   Rmax(us)  Rmed(us) lat(us)  B(us)   sec(us)  CPU%
+paro          1      0       5         0      0          0         0       0      0         0   0.0
+display       2      2       2      2344      0        134        76     101      0         0   3.0
+botones       3      5       5       938      0        191       101     180      0         0   0.7
+dosificador   4     10      10       469      0        256       212     225      3        47   0.5
+interfaz      5     20      20       234      0       1847       562     290      3      1578   1.6
+nivel         6     60      60        79      0        156        79     129    107       119   0.0
+supervisor    7    100     100        47      0        369       360     358      0         0   0.0
+oled          8     50     100        94      0      14831       994     404      2       161   0.2
+reloj         9    200     200        23      0        491       484     457      2        20   0.0
+ajustes      10    100    1000        47      0        549       504     527      2         8   0.0
+consola      11      0       0         0      0          0         0       0      3         6   0.0
+carga        12     10       0       468      0       1895       464    1888      0         0   0.2
+registro     14      0       0         0      0          0         0       0      0         0   0.5
+CPU libre (idle): 91.4 %
+ISR pasos (TIM2): 533 veces, peor 361 ciclos = 4.51 us
+ISR HC-SR04 (TIM3): 237 veces, peor 2993 ciclos = 37.41 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> 
+##### servir 3
+servir 3
+pedidas 3 porciones
+> sirviendo 3 porciones
+
+##### paro
+paro
+PARO: motor sin corriente (R=38 us)
+> paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+
+##### estado
+estado
+hora 12:02:53 | dosificador libre, pendientes 0, servidas 2, fallos 0
+tolva con lectura: 55 mm, 50 % | eco 322 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 
+##### estado
+estado
+hora 12:02:55 | dosificador libre, pendientes 0, servidas 2, fallos 0
+tolva con lectura: 55 mm, 50 % | eco 322 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 
+##### borrar
+borrar
+estadisticas a cero
+> 
+##### cerrojo sem
+cerrojo sem
+cerrojo: sem (sin herencia)
+> 
+##### retener 6
+retener 6
+el reloj retiene el cerrojo 6 ms
+> 
+##### carga 70 7
+carga 70 7
+carga: 70 % de cada 10 ms en prioridad 7
+> 
+##### tareas
+tareas
+
+ventana: 7310 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)   D(ms)  trabajos fallos   Rmax(us)  Rmed(us) lat(us)  B(us)   sec(us)  CPU%
+paro          1      0       5         0      0          0         0       0      0         0   0.0
+display       2      2       2      3655      0        134        76     100      0         0   3.1
+botones       3      5       5      1462      0        191       101     179      0         0   0.7
+dosificador   4     10      10       731      0       7312       522     225   7115        12   0.5
+interfaz      5     20      20       365      0       2266       649     284      3      2001   2.0
+nivel         6     60      60       122      0       1117        62      92   1071        14   0.0
+supervisor    7    100     100        73      0        362       356     351      0         0   0.0
+oled          8     50     100       146      0      47336      8832    7440      2       164   0.2
+reloj         9    200     200        37      0      17345     15392    7493      2      9774   1.2
+ajustes      10    100    1000        73      0      17402     11146   17382      2         8   0.0
+consola      11      0       0         0      0          0         0       0      3         3   0.0
+carga         7     10       0       732      0       9310      6598    6643      0         0  58.7
+registro     14      0       0         0      0          0         0       0      0         0   0.1
+CPU libre (idle): 31.6 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 366 veces, peor 2986 ciclos = 37.32 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> 
+##### borrar
+borrar
+estadisticas a cero
+> 
+##### cerrojo mutex
+cerrojo mutex
+cerrojo: mutex (con herencia)
+> 
+##### tareas
+tareas
+
+ventana: 6689 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)   D(ms)  trabajos fallos   Rmax(us)  Rmed(us) lat(us)  B(us)   sec(us)  CPU%
+paro          1      0       5         0      0          0         0       0      0         0   0.0
+display       2      2       2      3345      0        134        76     100      0         0   3.1
+botones       3      5       5      1338      0        191       101     179      0         0   0.7
+dosificador   4     10      10       669      0       7311       395     225   7114        12   0.5
+interfaz      5     20      20       334      0       2270       591     285      3      2002   1.7
+nivel         6     60      60       111      0         51        49      26      2        14   0.0
+supervisor    7    100     100        67      0        365       360     354      0         0   0.0
+oled          8     50     100       134      0      37407      9991    7445      3       161   0.2
+reloj         9    200     200        34      0      29348     28205    7499      2      9773   2.8
+ajustes      10    100    1000        67      0      29406     18043   29384      2         8   0.0
+consola      11      0       0         0      0          0         0       0      2         3   0.0
+carga         7     10       0       669      0      12296      7667    3618      0         0  67.0
+registro     14      0       0         0      0          0         0       0      0         0   0.0
+CPU libre (idle): 22.1 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 333 veces, peor 1263 ciclos = 15.78 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> 
+##### carga 0
+carga 0
+carga: 0 % de cada 10 ms en prioridad 7
+> 
+##### retener 0
+retener 0
+el reloj retiene el cerrojo 0 ms
+> 
+##### pilas
+pilas
+interfaz     pila  384 / 2048 bytes (18 %)
+supervisor   pila  240 / 1280 bytes (18 %)
+reloj        pila  264 / 1280 bytes (20 %)
+registro     pila  184 /  768 bytes (23 %)
+paro         pila  460 / 1280 bytes (35 %)
+oled         pila  556 / 1280 bytes (43 %)
+nivel        pila  240 / 1024 bytes (23 %)
+dosificador  pila  548 / 1536 bytes (35 %)
+display      pila  256 /  768 bytes (33 %)
+consola      pila  724 / 2048 bytes (35 %)
+carga        pila  240 /  768 bytes (31 %)
+botones      pila  240 /  768 bytes (31 %)
+ajustes      pila  240 / 1280 bytes (18 %)
+idle         pila   64 /  320 bytes (20 %)
+ISR0         pila  272 / 1024 bytes (26 %)
+> 
+##### colgar
+colgar
+la interfaz se cuelga; el*** Booting Zephyr OS build v4.4.0-13771-gb9df9f46ae46 ***
+
+Comedero RT (Zephyr 4.4.99, nucleo_l476rg). Ajustes leidos de la flash.
+Reloj del sistema 80000000 Hz, tick 10000 Hz
+*** Reinicio por el watchdog: un hilo dejo de reportar ***
+watchdog: IWDG a 1000 ms, lo alimenta el supervisor
+escribe 'ayuda'
+> OLED: contesta en 0x3C
+
+##### estado
+estado
+hora 12:03:19 | dosificador libre, pendientes 0, servidas 0, fallos 0
+tolva con lectura: 64 mm, 37 % | eco 378 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+>

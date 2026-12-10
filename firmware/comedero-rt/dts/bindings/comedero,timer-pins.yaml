@@ -1,0 +1,8 @@
+description: |
+  Pines de un temporizador que el comedero maneja por registros (TIM2 para
+  los pasos del motor y TIM3 para el HC-SR04). El nodo solo declara los pines
+  y su funcion alternativa; el driver aplica el estado con pinctrl.
+
+compatible: "comedero,timer-pins"
+
+include: [base.yaml, pinctrl-device.yaml]

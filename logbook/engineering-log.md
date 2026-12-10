@@ -1195,3 +1195,122 @@ tick) accepted. RET §1, §2, §3 week 6 and §4.
 - **Flow ISR on the C6**: never measured on this board; it belongs in the task
   set once the flow input is back.
 - **RET v1**: tag `workshop` before the week-7 session.
+
+---
+
+## Entry 07: Final project, comedero RT
+
+**Date:** 2026-11-25 to 2026-12-10 · **Lab:** final project · **Author:** Joshua Marín Castrillón
+· **Board:** NUCLEO-L476RG (`nucleo_l476rg`) on the cat feeder rig · **Team:** Joshua Marín Castrillón, Ismael Cortés Ramírez
+
+### Goal
+
+Move the cat feeder of Estructuras Computacionales from its superloop to Zephyr,
+on the same hardware and wiring, applying labs 1 to 7: tasks with deadlines,
+measured C_i, a lock with priority inheritance, RTA against the measurement, a
+safe state and a watchdog.
+
+<details>
+<summary><b>Setup</b></summary>
+
+- NUCLEO-L476RG with the Multi Function Shield, A4988 and NEMA 17, HC-SR04 and
+  OLED. No 12 V on the motor during the measurements.
+- Zephyr 4.4 in WSL; `firmware/comedero-rt/tools/grabar.ps1` builds there and
+  flashes from Windows with `STM32_Programmer_CLI`.
+- PulseView with `fx2lafw`, 1 to 16 MHz depending on the capture. Channel table
+  in `firmware/comedero-rt/medicion/protocolo.md`.
+- Console at 115200 on the ST-LINK's virtual COM port.
+
+</details>
+
+<details>
+<summary><b>What we did</b></summary>
+
+**2026-11-25.** The port: BSP and drivers on Zephyr, application layer copied
+unchanged (`tools/verificar_app.sh` compares it), threads, lock, stop,
+supervisor and console in `src/rt/`. First numbers from the firmware itself, and
+the first watchdog reset (`c6_watchdog_consola.log`).
+
+**2026-12-02.** Analyzer session, protocol §1 to §5: C_i, 19 stops with the real
+button, STEP jitter under load, `k_sem` against `k_mutex`, and the original
+superloop on the same board as the baseline. Project moved to this repo.
+
+**2026-12-03.** Application layer synced with `comedero-firmware` v1.2.0; 32 of
+32 host tests pass.
+
+**2026-12-09.** Corrected the explanation of the HC-SR04 ISR in ADR-C3.
+
+**2026-12-10.** Final project written as its own report, `ret-final.md`. Worst values of all the logs
+collected by `medicion/peores_consola.py` into `analysis/taskset-ret.csv`.
+
+</details>
+
+<details>
+<summary><b>Problem 1: mutex and semaphore gave the same result</b></summary>
+
+The first inversion test held the lock with `k_busy_wait`, which counts wall
+time: being preempted does not make the section longer, so both locks waited
+7.1 ms. The section has to spend its own CPU (`cpu_burn_us`, based on the
+thread's runtime counters).
+
+</details>
+
+<details>
+<summary><b>Problem 2: the board rebooted in a loop while wiring the analyzer</b></summary>
+
+107 boots in 5 minutes, with the RTC back at 00:00. That rules out the watchdog,
+which keeps the RTC: a clip was shorting the supply. Since then, a 1 s capture
+checks the wiring before measuring; it also caught D2 on the wrong pin.
+
+</details>
+
+<details>
+<summary><b>Problem 3: false deadline alarm when saving to flash</b></summary>
+
+The 21 ms write delays the synthetic load thread, which has no deadline, and the
+skipped release was counted as a miss: LED on and buzzer. Skips now count only
+for tasks with a deadline.
+
+</details>
+
+<details>
+<summary><b>Problem 4: an ISR that seemed to get slower, and did not</b></summary>
+
+The HC-SR04 ISR went from 39 to 112 µs between sessions with the same code. The
+cycle counter measures from entry to exit, including the higher-priority
+interrupts that cut it, and longer windows catch worse coincidences. Alone it
+takes about 16 µs.
+
+</details>
+
+<details>
+<summary><b>Problem 5: a measured R above the RTA</b></summary>
+
+Collecting the worst R of every log, the supervisor showed 3245 µs against a
+predicted 3223. The script gave B = 0 to tasks that do not use the lock, but
+with priority inheritance the holder runs ahead of them too (push-through
+blocking, already in the node's `rta.py`). Fixed: 3638 µs with the final task
+set.
+
+</details>
+
+### Result
+
+| | Value |
+|---|---|
+| Stop, S1 to motor without current: superloop / kernel | 837 to 1251 ms / **36.5 to 44.0 µs** |
+| Display latch period (2 ms): superloop / kernel | 1103 to 3721 µs / **1920 to 2074 µs** |
+| STEP variation in cruise, up to 90 % load at priority 1 | ≤ 1.0 µs peak to peak |
+| Feeder's worst R, forced inversion: `k_sem` / `k_mutex` | 28.81 ms / **6.36 ms** (D = 10 ms) |
+| U / deadline misses without load | 0.421 / 0 in 653 s |
+| Watchdog | resets the board; time to reset not measured |
+
+ADR-001, 002, 005 and 006 of the feeder accepted: `ret-final.md`.
+
+### Open items
+
+- **Watchdog's time to reset**: protocol §6, over USB (`tools/medir_watchdog.ps1`)
+  or with the analyzer.
+- **Supervisor's other branch**: hang a thread below it and see it stop feeding.
+- **12 V**: `medicion/prueba-12v.md`, with the motor turning.
+- **Two slow stops** (69 and 92 µs) without an explanation.

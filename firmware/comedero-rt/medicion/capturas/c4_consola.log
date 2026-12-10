@@ -1,0 +1,679 @@
+﻿
+[  0,005 s] >>> borrar
+borrar
+estadisticas a cero
+> 
+[  0,436 s] >>> retener 6
+retener 6
+el reloj retiene el cerrojo 6 ms
+> 
+[  0,844 s] >>> carga 70 7
+carga 70 7
+carga: 70 % de cada 10 ms en prioridad 7
+> 
+[  1,265 s] >>> cerrojo sem
+cerrojo sem
+cerrojo: sem (sin herencia)
+> 
+[  1,327 s] >>> borrar
+borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28967 us > D=10000 us
+
+[  5,764 s] >>> tareas
+tareas
+
+ventana: 4439 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2221      0       41       35      151       85     110      0       0   3.5
+botones       3      5      5      888      0       16       13      216      115     197      0       0   0.9
+dosificador   4     10     10      422     44       45       26    28971     2196    9044  28743       9   0.5
+interfaz      5     20     20      222      0     1885      408    19186     2574     318  18863    1956   2.2
+nivel         6     60     60       74      0       41       28    26005     3394      27  25951      14   0.0
+supervisor    7    100    100       45      0       14       14     2347     2325    2327      0       0   0.0
+oled          8     50    100       89      0      390      109
+[  6,275 s] >>> cerrojo mutex
+    47798    10942    9753      2     161   0.2
+reloj         
+[  6,322 s] >>> borrar
+9    200    200       22      0     6053     6052    39278    39171    9970      2   28940   3.0
+ajustes      10    100   1000       45      0       25       22    39343    24281   39316      4       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      445      0     7023     7013     9717     7852    2383      0       0  70.6
+registro     14      0      0        0      0        0        0        0        0       0      0       0   0.1
+CPU libre (idle): 17.3 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 10,766 s] >>> tareas
+tareas
+
+ventana: 4449 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2226      0       42       35      151       85     111      0       0   3.5
+botones       3      5      5      890      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      445      0       44       27     6569      552     251   6346       9   0.6
+interfaz      5     20     20      222      0     1886      406     2295      714     319      3    1956   2.1
+nivel         6     60     60       74      0       26       26     3714      394    3682      2      14   0.0
+supervisor    7    100    100       45      0       14       14     2350     2323    2330      0       0   0.0
+oled          8     50    100       89 
+[ 11,283 s] >>> cerrojo sem
+     0      411      111    47800    10945    9756      2     161   0.2
+reloj         9    
+[ 11,321 s] >>> borrar
+200    200       22      0     6066     6065    39184    39133    9975      2    6530   3.0
+ajustes      10    100   1000       45      0       29       24    39251    24606   39222      5       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      445      0     7017     7014    14233     8457    6668      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.4
+CPU libre (idle): 16.0 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 222 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28971 us > D=10000 us
+
+[ 15,770 s] >>> tareas
+tareas
+
+ventana: 4459 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       41       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      424     44       45       26    28972     2187    9044  28744       9   0.5
+interfaz      5     20     20      223      0     1885      407    19186     2564     318  18863    1956   2.2
+nivel         6     60     60       74      0       41       28    26555     3249      27  26501      14   0.0
+supervisor    7    100    100       45      0       14       14     2347     2325    2328      0       0   0.0
+oled   
+[ 16,269 s] >>> cerrojo mutex
+       8     50    100       89      0      410      109    47798    10942    9753      2 
+[ 16,316 s] >>> borrar
+    161   0.2
+reloj         9    200    200       22      0     6053     6052    39278    39171    9971      2   28940   3.0
+ajustes      10    100   1000       45      0       25       22    39343    24281   39316      4       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      446      0     7023     7013     9717     7852    2383      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.6
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1315 ciclos = 16.43 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 20,773 s] >>> tareas
+tareas
+
+ventana: 4469 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2235      0       41       35      151       85     111      0       0   3.5
+botones       3      5      5      894      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      447      0       44       27     6570      551     251   6346       9   0.6
+interfaz      5     20     20      223      0     1886      404     2295      712     319      3    1956   2.1
+nivel         6     60     60       75      0       26       26     4346      503    4314      2      14   0.0
+supervisor    7    100    100       45      0       14       14     2350     2323    2330      0
+[ 21,271 s] >>> cerrojo sem
+       0   0.0
+oled          8     50    100       90      0      411      110    47800    1
+[ 21,316 s] >>> borrar
+0908    9756      2     161   0.2
+reloj         9    200    200       22      0     6067     6065    39184    39136    9975      2    6526   3.0
+ajustes      10    100   1000       45      0       29       24    39251    24609   39222      5       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      447      0     7017     7014    14234     8453    6669      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1315 ciclos = 16.43 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28929 us > D=10000 us
+
+[ 25,767 s] >>> tareas
+tareas
+
+ventana: 4460 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       17       13      217      115     197      0       0   0.9
+dosificador   4     10     10      424     44       45       26    28983     2187    9002  28755       9   0.5
+interfaz      5     20     20      223      0     1885      407    19141     2564     318  18821    1956   2.2
+nivel         6     60     60       74      0       63       29    27244     3312     140  27190     126   0.1
+supervisor    7    100    100       45      0       14       14     2347     2325    2328  
+[ 26,266 s] >>> cerrojo mutex
+    0       0   0.0
+oled          8     50    100       90      0      410      108    47798    10907    9753   
+[ 26,313 s] >>> borrar
+   2     161   0.2
+reloj         9    200    200       22      0     6055     6053    39233    39170    9971      2   28957   3.0
+ajustes      10    100   1000       45      0       25       22    39298    24280   39271      4       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      446      0     7017     7013     9717     7853    2383      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.6
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 222 veces, peor 3039 ciclos = 37.98 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 30,764 s] >>> tareas
+tareas
+
+ventana: 4459 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       42       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      446      0       44       27     6574      551     251   6350       9   0.6
+interfaz      5     20     20      223      0     1886      404     2295      712     319      3    1956   2.1
+nivel         6     60     60       75      0       27       26     4981      504    4949      2      14   0.0
+supervisor    7    100    100       45      0       14       14     2350     2323    2330      
+[ 31,265 s] >>> cerrojo sem
+0       0   0.0
+oled          8     50    100       90      0      411      110    47800    10908    9756      2     161   0.2
+reloj         9    200    
+[ 31,325 s] >>> borrar
+200       22      0     6067     6065    39188    39137    9975      2    6530   3.0
+ajustes      10    100   1000       45      0       29       24    39255    24609   39226      5       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      447      0     7017     7014    14237     8453    6672      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28968 us > D=10000 us
+
+[ 35,771 s] >>> tareas
+tareas
+
+ventana: 4449 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2226      0       46       35      152       85     111      0       0   3.5
+botones       3      5      5      890      0       16       13      217      115     198      0       0   0.9
+dosificador   4     10     10      423     44       49       27    29039     2335    9055  28811       9   0.5
+interfaz      5     20     20      223      0     1906      401    19197     2560     318  18874    1977   2.1
+nivel         6     60     60       74      0       44       29    27934     4033      27  27880      14   0.0
+supervisor    7    100    100       44      0       14       14     23
+[ 36,263 s] >>> cerrojo mutex
+68     2336    2348      0       0   0.0
+oled          8     50    100       90      0      460      109    57688    11022    9774      2     161   0.2
+reloj      
+[ 36,326 s] >>> borrar
+   9    200    200       22      0     6102     6068    39289    39198    9991      2   28987   3.0
+ajustes      10    100   1000       44      0       96       34    39355    26031   39327      2    7710   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      446      0     7023     7013     9738     7848    2403      0       0  70.6
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.6
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 222 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 40,766 s] >>> tareas
+tareas
+
+ventana: 4440 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2220      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      888      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      444      0       44       27     6553      501     251   6329       9   0.6
+interfaz      5     20     20      222      0     1907      402     4312      888    4271      3    1977   2.1
+nivel         6     60     60       74      0       26       26     5584      351    5552      2      13   0.0
+supervisor    7    100    100       44      0       14       14     2371     2345    2351      0       0   0.0
+oled          
+[ 41,278 s] >>> cerrojo sem
+8     50    100       90      0      411      110    47800    10918    9777      2     161   0.2
+reloj        
+[ 41,324 s] >>> borrar
+ 9    200    200       22      0     6138     6094    39307    39197    9996      2    6530   3.0
+ajustes      10    100   1000       44      0      103       41    39374    26386   39345    248     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      445      0     7017     7014    14216     8316    6651      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=29038 us > D=10000 us
+
+[ 45,767 s] >>> tareas
+tareas
+
+ventana: 4449 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2225      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      890      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      423     44       45       27    29039     2407    9111  28812      12   0.5
+interfaz      5     20     20      222      0     1906      404    19254     2574     318  18931    1977   2.1
+nivel         6     60     60       74      0       41       29    28454     3914      27  28400      14   0.0
+supervisor    7    100    100       44      0       14       14     2368     2346    2349      0  
+[ 46,274 s] >>> cerrojo mutex
+     0   0.0
+oled          8     50    100       90      0      409      108    47798    10916    9774      2
+[ 46,322 s] >>> borrar
+     161   0.2
+reloj         9    200    200       22      0     6102     6080    39345    39219    9992   7641   28986   3.0
+ajustes      10    100   1000       44      0       96       40    39411    26743   39383      4    7672   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      445      0     7017     7014     9739     7848    2404      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.6
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 222 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 50,776 s] >>> tareas
+tareas
+
+ventana: 4459 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      446      0       44       27     6549      500     251   6325       9   0.6
+interfaz      5     20     20      223      0     1907      400     4311      885    4270      3    1977   2.1
+nivel         6     60     60       75      0       29       26     6224      378    6192      2      16   0.0
+supervisor    7    100    100       44      0       14       14     2371     234
+[ 51,277 s] >>> cerrojo sem
+5    2351      0       0   0.0
+oled          8     50    100       90      0      411      110    47800   
+[ 51,323 s] >>> borrar
+ 10918    9777      2     161   0.2
+reloj         9    200    200       22      0     6138     6093    39303    39198    9996      2    6526   3.0
+ajustes      10    100   1000       44      0      103       41    39370    26386   39341    248     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      446      0     7017     7014    14213     8315    6648      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1435 ciclos = 17.93 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=29000 us > D=10000 us
+
+[ 55,766 s] >>> tareas
+tareas
+
+ventana: 4449 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2226      0       46       35      152       85     111      0       0   3.5
+botones       3      5      5      890      0       23       13      217      115     198      0       0   0.9
+dosificador   4     10     10      423     44       58       27    29048     2408    9073  28821      18   0.5
+interfaz      5     20     20      223      0     1906      403    19211     2563     318  18893    1977   2.1
+nivel         6     60     60       74      0       44       29    29166     4193     198  28986      16   0.0
+supervisor    7    100    100       44      0       14       14     2368     2346    2349      0
+[ 56,271 s] >>> cerrojo mutex
+       0   0.0
+oled          8     50    100       90      0      409      108    47797    10916    9774     
+[ 56,320 s] >>> borrar
+ 2     161   0.2
+reloj         9    200    200       22      0     6102     6080    39299    39217    9992   7603   28997   3.0
+ajustes      10    100   1000       44      0       96       40    39364    26747   39336      4    7712   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      445      0     7035     7029     9739     7866    2404      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.7
+CPU libre (idle): 15.7 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 222 veces, peor 1358 ciclos = 16.97 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 60,775 s] >>> tareas
+tareas
+
+ventana: 4491 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2246      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      900      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      450      0       48       28     6605      505     251   6380       9   0.6
+interfaz      5     20     20      225      0     1916      405     4422      927    4382      3    1987   2.1
+nivel         6     60     60       75      0      117       38     6691      364    6660    511     250   0.1
+supervisor    7    100    100       45      0       14       14     238
+[ 61,275 s] >>> cerrojo sem
+0     2344    2361      0       0   0.0
+oled          8     
+[ 61,314 s] >>> borrar
+50    100       90      0      391      115    47800    11444    9877      2     454   0.2
+reloj         9    200    200       23      0     6138     6082    39394    39238   17812      2    6582   3.1
+ajustes      10    100   1000       45      0      103       34    39461    27046   39432    248     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      450      0     7017     7013    14268     8310    6704      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 5596 ciclos = 69.95 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=19105 us > D=10000 us
+
+[ 65,767 s] >>> tareas
+tareas
+
+ventana: 4451 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2246      0       46       35      152       85     111      0       0   3.5
+botones       3      5      5      898      0       16       13      217      115     198      0       0   0.9
+dosificador   4     10     10      435     37       45       27    29039     2283    9193  28811      12   0.5
+interfaz      5     20     20      224      0     1906      409    19331     2651     318  18967    1977   2.2
+nivel         6     60     60       75      0       41       26     9711      950      31   9656      16   0.0
+supervisor    7    100    100       45      0       14       14     2369     2345  
+[ 66,268 s] >>> cerrojo mutex
+  2349      0       0   0.0
+oled          8     50    100       90      0      409      113    47799    
+[ 66,316 s] >>> borrar
+11512    9843      2    7763   0.3
+reloj         9    200    200       23      0     6103     6070    39369    39242   17737   7632   28987   3.1
+ajustes      10    100   1000       45      0       96       34    39434    27548   39406      4    7672   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      450      0     7017     7013     9807     7844    2404      0       0  71.2
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.7
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1508 ciclos = 18.85 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 70,772 s] >>> tareas
+tareas
+
+ventana: 4489 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2245      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      898      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      450      0       44       27     6549      497     251   6325       9   0.6
+interfaz      5     20     20      225      0     1907      404     4370      942    4330      3    1977   2.1
+nivel         6     60     60       75      0       28       26       68       57      31      2      16   0.0
+supervisor    7    100    100       45      0       14       14     2371     2343    2351      0       0   
+[ 71,271 s] >>> cerrojo sem
+0.0
+oled          8     50    100       90      0      391      112    47801    1
+[ 71,314 s] >>> borrar
+1008    9847      2     391   0.3
+reloj         9    200    200       23      0     6138     6083    39340    39208   17760      2    6526   3.1
+ajustes      10    100   1000       45      0      103       34    39407    27361   39378    246     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      450      0     7017     7013    14149     8290    6584      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.7 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1433 ciclos = 17.91 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28950 us > D=10000 us
+
+[ 75,782 s] >>> tareas
+tareas
+
+ventana: 4481 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2241      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      898      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      434     38       45       27    29038     2362    9199  28811      12   0.5
+interfaz      5     20     20      225      0     1906      408    19337     2641     318  18971    1977   2.2
+nivel         6     60     60       75      0       41       26    10418     1143      31  10364      16   0.0
+supervisor    7    100    100       45      0       14       14     2368     2347    2349
+[ 76,273 s] >>> cerrojo mutex
+      0       0   0.0
+oled          8     50    100       89      0      409      116    47
+[ 76,312 s] >>> borrar
+799    11728    9843      2    7762   0.2
+reloj         9    200    200       23      0     6102     6068    39375    39247   17737      2   28986   3.1
+ajustes      10    100   1000       45      0       96       35    39440    27722   39412      4    7672   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      449      0     7017     7013     9807     7844    2404      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.6
+CPU libre (idle): 15.7 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1433 ciclos = 17.91 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 80,763 s] >>> tareas
+tareas
+
+ventana: 4480 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2240      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      896      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      448      0       44       27     6549      487     251   6324       9   0.6
+interfaz      5     20     20      225      0     1907      405     4366      977    4326      3    1977   2.2
+nivel         6     60     60       74      0       32       26       65       57      28      5      13   0.0
+supervisor    7    100    100       45      0       14       14     2371     2344    2351      0       0   0.0
+oled          8     50
+[ 81,271 s] >>> cerrojo sem
+    100       89      0      391      113    47801    11046    9847      2     391 
+[ 81,320 s] >>> borrar
+  0.2
+reloj         9    200    200       23      0     6138     6086    39337    39217   17756      2    6525   3.1
+ajustes      10    100   1000       45      0      103       35    39404    27368   39374    248     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      449      0     7017     7013    14149     8263    6584      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 223 veces, peor 1340 ciclos = 16.75 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=28909 us > D=10000 us
+
+[ 85,766 s] >>> tareas
+tareas
+
+ventana: 4461 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      431     39       45       27    29039     2382    9192  28812      12   0.5
+interfaz      5     20     20      224      0     1906      410    19330     2651     318  18964    1977   2.2
+nivel         6     60     60       75      0       41       26    11051     1211      30  10997      16   0.0
+supervisor    7    100    100       45      0       14       14     2368     2347    2349      0       0   0.0
+oled          8    
+[ 86,264 s] >>> cerrojo mutex
+ 50    100       89      0      474      116    47799    11641    9842      2    7762   0.3
+reloj         9 
+[ 86,311 s] >>> borrar
+   200    200       23      0     6102     6070    39368    39239   17736   7603   28988   3.1
+ajustes      10    100   1000       45      0       96       34    39433    27717   39406      4    7672   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      447      0     7017     7013     9807     7845    2404      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 1432 ciclos = 17.90 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[ 90,765 s] >>> tareas
+tareas
+
+ventana: 4470 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2235      0       46       35      152       85     111      0       0   3.5
+botones       3      5      5      894      0       16       13      217      115     198      0       0   0.9
+dosificador   4     10     10      448      0       47       27     6548      494     251   6324      12   0.6
+interfaz      5     20     20      224      0     1907      406     4396      963    4356      3    1977   2.2
+nivel         6     60     60       74      0       51       28      168       95     136    110     123   0.0
+supervisor    7    100    100       45      0       14       14     2372     2344    2352      0       0   0.0
+oled          8     50 
+[ 91,271 s] >>> cerrojo sem
+   100       89      0      443      116    47801    11472    9873      2     394   0.3
+reloj         9    200    200       23      0     
+[ 91,316 s] >>> borrar
+6138     6082    39366    39224   17786      2    6525   3.1
+ajustes      10    100   1000       45      0      103       35    39433    27370   39404    248     238   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      448      0     7017     7013    14148     8281    6583      0       0  70.5
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.4
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 224 veces, peor 3053 ciclos = 38.16 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo sem
+cerrojo: sem (sin herencia)
+> borrar
+estadisticas a cero
+> deadline perdido: dosificador R=19089 us > D=10000 us
+
+[ 95,777 s] >>> tareas
+tareas
+
+ventana: 4468 ms; cerrojo: sem (sin herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2235      0       46       35      151       85     111      0       0   3.5
+botones       3      5      5      894      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      431     39       45       26    29042     2188    9196  28815       9   0.5
+interfaz      5     20     20      224      0     1906      404    19334     2641     318  18970    1977   2.2
+nivel         6     60     60       75      0       41       26    11518     1120      29  11467      23   0.0
+supervisor    7    100    100       45      0       14       14     2368     2320    2349      0       0   0.0
+oled     
+[ 96,262 s] >>> cerrojo mutex
+     8     50    100       89      0      467      113    47888    11202    9843      2    7766   0.2
+reloj         9    200    200       23      0     6102     6059
+[ 96,319 s] >>> borrar
+    39372    39196   17740   7603   28991   3.1
+ajustes      10    100   1000       45      0       96       26    39437    26315   39409      4    7672   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      448      0     7033     7014     9807     7846    2404      0       0  70.6
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.5
+CPU libre (idle): 15.8 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 225 veces, peor 4483 ciclos = 56.03 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> cerrojo mutex
+cerrojo: mutex (con herencia)
+> borrar
+estadisticas a cero
+> 
+[100,769 s] >>> tareas
+tareas
+
+ventana: 4459 ms; cerrojo: mutex (con herencia); carga: 70 % en prio 7; retener: 6 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5        0      0        0        0        0        0       0      0       0   0.0
+display       2      2      2     2231      0       47       35      151       85     111      0       0   3.5
+botones       3      5      5      892      0       16       13      217      115     197      0       0   0.9
+dosificador   4     10     10      446      0       44       27     6575      549     251   6351      12   0.6
+interfaz      5     20     20      223      0     1861      399     4262      761    4222      3    1931   2.1
+nivel         6     60     60       74      0       26       26       58       57      27      2      14   0.0
+supervisor    7    100    100       45      0       14       14     2325     2300    2305      0       0   0.0
+oled          8     50    100       89  
+[101,268 s] >>> carga 0 12
+    0      469      113    47871    10935    9800      3     163   0.2
+reloj         9    200    200       23      0     6074     6064    39232    39127   17646      2    6525   3.1
+ajustes      10    100   1000       45      0       29       24    39299    25929   39270      5       8   0.0
+consola      11      0      0        0      0        0        0        0        0       0      0       0   0.0
+carga         7     10      0      446      0     7038     7014    14175     8435    6610      0       0  70.4
+registro     14      0      0        0      0        0        0        0        0       0      0       0   1.4
+CPU libre (idle): 15.9 %
+ISR pasos (TIM2): 0 veces, peor 0 ciclos = 0.00 us
+ISR HC-SR04 (TIM3): 224 veces, peor 1316 ciclos = 16.45 us
+paros con motor: 0; S1 sin motor: 0; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> carga 0 12
+carga: 0 % de cada 10 ms en prioridad 12
+> 
+[103,777 s] >>> retener 0
+retener 0
+el reloj retiene el cerrojo 0 ms
+> 
+[106,286 s] >>> cerrojo mutex
+cerrojo mutex
+cerrojo: mutex (con herencia)
+> 
+[108,791 s] >>> borrar
+borrar
+estadisticas a cero
+> 

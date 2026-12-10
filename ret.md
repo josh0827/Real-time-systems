@@ -8,6 +8,9 @@
 2026-10-21.
 House rule: *"show me the trace"* — every timing claim cites a measurement.
 
+**The final project has its own report: [`ret-final.md`](ret-final.md)** (comedero
+RT). This one covers the weekly labs on the SoilSense Control node.
+
 ## 1. The system and its task set
 
 Requirements first — one sentence each, EARS style (*when/while <condition>, the
@@ -1136,5 +1139,5 @@ each, then U, both tests and the RTA verdict go here.
 
 ## 5. Functional safety (final project)
 
-Declared safe state (failure ⇒ valve closed), watchdog, and the evidence of the
-fail-safe firing.
+In [`ret-final.md`, §5](ret-final.md#5-functional-safety): our final project is the
+comedero RT, not the SoilSense Hub.

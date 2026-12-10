@@ -1,0 +1,123 @@
+﻿borrar
+estadisticas a cero
+> servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=52 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=53 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+ajustes guardados en flash
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=46 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+ajustes guardados en flash
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+servidas 5 porciones (~25 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=47 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+servir 5
+pedidas 5 porciones
+> sirviendo 5 porciones
+PARO: motor sin corriente (R=48 us)
+paro: tanda cancelada; suelta S1 para rearmar
+servidas 1 porciones (~5 g)
+tareas
+
+ventana: 141136 ms; cerrojo: mutex (con herencia); carga: 0 % en prio 12; retener: 0 ms
+tarea        pr  T(ms)  D(ms) trabajos fallos Cmax(us) Cmed(us) Rmax(us) Rmed(us) lat(us)  B(us) sec(us)  CPU%
+paro          1      0      5       24      0        8        8       46       38      32      0       0   0.0
+display       2      2      2    70568      0       50       35      176       84     135      0       0   3.4
+botones       3      5      5    28227      0       27       13      241      115     222      0       0   0.8
+dosificador   4     10     10    14114      0       68       26      328      240     275     77      50   0.6
+interfaz      5     20     20     7057      0     2704      435     3080      742     363     12    2775   2.3
+nivel         6     60     60     2352      0      119       27     2383      141    2296    344     270   0.0
+supervisor    7    100    100     1412      0       20       14     2533      541    2508      0       0   0.0
+oled          8     50    100     2823      0      743      101    25956      638    2569      5     168   0.2
+reloj         9    200    200      706      0       72       35     2828      769    2787      5      26   0.0
+ajustes      10    100   1000     1412      0    21387       52    23763      826    2865      5      67   0.0
+consola      11      0      0        0      0        0        0        0        0       0      3       3   0.0
+carga        12     10      0    14112      0       30        8    23814      585   23800      0       0   0.3
+registro     14      0      0        0      0        0        0        0        0       0      0       0   0.1
+CPU libre (idle): 90.4 %
+ISR pasos (TIM2): 38684 veces, peor 356 ciclos = 4.45 us
+ISR HC-SR04 (TIM3): 7056 veces, peor 8825 ciclos = 110.31 us
+paros con motor: 6; S1 sin motor: 18; log perdido: 0
+B = espera maxima por el cerrojo; sec = seccion critica mas larga
+> estado
+hora 12:07:05 | dosificador libre, pendientes 0, servidas 248, fallos 0
+tolva con lectura: 114 mm, 0 % (BAJA) | eco 670 us | OLED en linea
+paro armado | motor sin corriente | cerrojo mutex (con herencia)
+> 
